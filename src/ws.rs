@@ -34,6 +34,7 @@ pub const MAX_OP_CHARS: usize = 32;
 /// The `op` of the answer to a request.
 pub const OP_RESULT: &str = "result";
 
+/// A channel a client can subscribe to.
 #[derive(
 	Clone,
 	Copy,
@@ -48,14 +49,20 @@ pub const OP_RESULT: &str = "result";
 )]
 #[serde(rename_all = "camelCase")]
 pub enum ChannelName {
+	/// Order book levels of one market.
 	Book,
+	/// Public trades of one market.
 	Trades,
+	/// Candles of one market and interval.
 	Candles,
+	/// One account's balances, orders, fills, and other events.
 	Account,
+	/// Exchange status.
 	Status,
 }
 
 impl ChannelName {
+	/// Every channel.
 	pub const ALL: [ChannelName; 5] = [
 		ChannelName::Book,
 		ChannelName::Trades,
@@ -85,15 +92,19 @@ impl ChannelName {
 #[derive(Clone, Debug, PartialEq, Eq, Serialize, Deserialize)]
 #[serde(rename_all = "camelCase")]
 pub struct Subscription {
+	/// The channel.
 	pub channel: ChannelName,
+	/// Market id, for `book`, `trades`, and `candles`.
 	#[serde(default, with = "opt_dec", skip_serializing_if = "Option::is_none")]
 	pub market: Option<u32>,
+	/// Candle interval, for `candles`.
 	#[serde(
 		default,
 		deserialize_with = "present",
 		skip_serializing_if = "Option::is_none"
 	)]
 	pub interval: Option<Interval>,
+	/// Account address, for `account`.
 	#[serde(
 		default,
 		deserialize_with = "present",
@@ -123,22 +134,30 @@ fn bounded_auth<'de, D: Deserializer<'de>>(d: D) -> Result<Option<String>, D::Er
 #[derive(Clone, Debug, PartialEq, Eq, Serialize, Deserialize)]
 #[serde(tag = "op", rename_all = "camelCase")]
 pub enum ClientMessage {
+	/// Start receiving a key's snapshot and updates.
 	Subscribe(Subscription),
+	/// Stop receiving a key.
 	Unsubscribe(Subscription),
+	/// Reply to a server ping.
 	Pong {
+		/// Server time in Unix milliseconds, as in the ping.
 		#[serde(rename = "serverTimeMs", with = "dec")]
 		server_time_ms: u64,
 	},
 	/// One signed action: what its single REST route takes, as a `BatchAction`. It stays
 	/// undecoded here, so that a malformed action is answered under the request's `id`.
 	Post {
+		/// The client's id for this request.
 		id: RequestId,
+		/// The action as raw JSON, shaped like a `BatchAction`.
 		action: Value,
 	},
 	/// `POST /v1/batch` over the socket. Each action is decoded by itself, as there, so a
 	/// malformed one fails alone.
 	Batch {
+		/// The client's id for this request.
 		id: RequestId,
+		/// The actions as raw JSON, each shaped like a `BatchAction`.
 		actions: Vec<Value>,
 	},
 }
@@ -147,10 +166,15 @@ pub enum ClientMessage {
 /// `candles:{m}:{interval}`, `account:0x{40 lowercase hex}`, or `status`.
 #[derive(Clone, Copy, Debug, PartialEq, Eq, PartialOrd, Ord, Hash)]
 pub enum Key {
+	/// `book:{market}`.
 	Book(u32),
+	/// `trades:{market}`.
 	Trades(u32),
+	/// `candles:{market}:{interval}`.
 	Candles(u32, Interval),
+	/// `account:0x{address}`.
 	Account([u8; 20]),
+	/// `status`.
 	Status,
 }
 
@@ -212,22 +236,29 @@ pub enum ChannelData {
 	/// (levels of that window that changed or entered it; quantity `"0"` removes one that
 	/// emptied or left it).
 	Book {
+		/// Buy levels.
 		bids: Vec<BookLevel>,
+		/// Sell levels.
 		asks: Vec<BookLevel>,
 	},
 	/// Trades snapshot (the last 50) or update, newest first.
 	Trades {
+		/// The trades.
 		trades: Vec<Trade>,
 	},
 	/// Candles snapshot (up to 500), ascending.
 	CandlesSnapshot {
+		/// The candles.
 		candles: Vec<Candle>,
 	},
 	/// Candle update: upserts the bucket at `t`.
 	Candle {
+		/// The candle's current values.
 		candle: Candle,
 	},
+	/// Account channel snapshot.
 	AccountSnapshot(AccountSnapshot),
+	/// Account channel update.
 	Account(AccountUpdate),
 	/// Status snapshot or update.
 	Status(Status),
@@ -237,7 +268,9 @@ pub enum ChannelData {
 #[derive(Clone, Debug, PartialEq, Eq, Serialize, Deserialize)]
 #[serde(rename_all = "camelCase")]
 pub struct AccountSnapshot {
+	/// Balances of the account.
 	pub balances: Vec<Balance>,
+	/// Open orders, including stops waiting for their trigger.
 	pub open_orders: Vec<Order>,
 	/// Unanswered requests plus those answered in the last 24 h.
 	pub withdrawals: Vec<Withdrawal>,
@@ -247,32 +280,46 @@ pub struct AccountSnapshot {
 #[derive(Clone, Debug, PartialEq, Eq, Serialize, Deserialize)]
 #[serde(tag = "kind", rename_all = "camelCase")]
 pub enum AccountUpdate {
+	/// One of the account's orders, as it now is.
 	Order {
+		/// The order.
 		order: Order,
 	},
+	/// One of the account's orders traded.
 	Fill {
+		/// The fill.
 		fill: Fill,
 	},
+	/// One of the account's balances.
 	Balance {
+		/// The balance.
 		balance: Balance,
 	},
+	/// One of the account's withdraw requests.
 	Withdrawal {
+		/// The withdrawal.
 		withdrawal: Withdrawal,
 	},
+	/// A deposit to the account.
 	Deposit {
+		/// The asset deposited.
 		asset: Asset,
+		/// Amount in raw units.
 		#[serde(with = "dec")]
 		amount: u128,
+		/// Block of the deposit.
 		#[serde(with = "dec")]
 		block: u32,
 	},
 	/// The account approved an agent (or renewed its expiry).
 	AgentApproved {
+		/// The grant.
 		agent: AgentGrantView,
 	},
 	/// The account holds no grant for this agent any more.
 	#[serde(rename_all = "camelCase")]
 	AgentRevoked {
+		/// Id of the revoked agent.
 		agent_id: AgentIdHex,
 	},
 }
@@ -281,27 +328,43 @@ pub enum AccountUpdate {
 #[derive(Clone, Debug, PartialEq, Eq, Serialize)]
 #[serde(tag = "type", rename_all = "camelCase")]
 pub enum ServerMessage {
+	/// The state of a key, as `type: "snapshot"`.
 	Snapshot {
+		/// Channel of the key.
 		channel: ChannelName,
+		/// The subscription key, in the form `Key` displays.
 		key: String,
+		/// The key's sequence counter.
 		#[serde(with = "dec")]
 		seq: u64,
+		/// The snapshot's contents.
 		data: ChannelData,
 	},
+	/// A change to a key, as `type: "update"`.
 	Update {
+		/// Channel of the key.
 		channel: ChannelName,
+		/// The subscription key, in the form `Key` displays.
 		key: String,
+		/// The key's sequence counter.
 		#[serde(with = "dec")]
 		seq: u64,
+		/// The change.
 		data: ChannelData,
 	},
+	/// A client message was refused.
 	Error {
+		/// Why.
 		code: ErrorCode,
+		/// The `op` of the refused message.
 		op: String,
+		/// The subscription key concerned; left out when there is none.
 		#[serde(skip_serializing_if = "Option::is_none")]
 		key: Option<String>,
 	},
+	/// Keepalive; a client answers with `ClientMessage::Pong`.
 	Ping {
+		/// Server time in Unix milliseconds.
 		#[serde(rename = "serverTimeMs", with = "dec")]
 		server_time_ms: u64,
 	},
@@ -313,15 +376,23 @@ pub enum ServerMessage {
 /// Why a JSON value is not a server message.
 #[derive(Clone, Debug, PartialEq, Eq, thiserror::Error)]
 pub enum WireError {
+	/// The `type` is none this crate knows; holds it.
 	#[error("unknown message type {0:?}")]
 	UnknownType(String),
+	/// The `channel` is none this crate knows; holds it.
 	#[error("unknown channel {0:?}")]
 	UnknownChannel(String),
+	/// The account update `kind` is none this crate knows; holds it.
 	#[error("unknown account update kind {0:?}")]
 	UnknownKind(String),
 	/// `path` is the JSON pointer of the first bad field (`""` for the message itself).
 	#[error("{path}: {message}")]
-	Field { path: String, message: String },
+	Field {
+		/// JSON pointer of the bad field.
+		path: String,
+		/// What is wrong with it.
+		message: String,
+	},
 }
 
 fn field_error(path: impl Into<String>, message: impl fmt::Display) -> WireError {

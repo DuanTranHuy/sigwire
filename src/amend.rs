@@ -14,15 +14,21 @@ use serde::{Deserialize, Serialize};
 #[derive(Clone, Copy, Debug, PartialEq, Eq, Serialize, Deserialize)]
 #[serde(rename_all = "camelCase")]
 pub struct AmendMessageWire {
+	/// The account that owns the order.
 	pub account: WireAddress,
+	/// Market id of the resting order.
 	#[serde(with = "dec")]
 	pub market: u32,
+	/// Nonce the resting order was placed with.
 	#[serde(with = "dec")]
 	pub order_nonce: u64,
+	/// New limit price, in ticks.
 	#[serde(with = "dec")]
 	pub price_ticks: u64,
+	/// New remaining quantity, in lots.
 	#[serde(with = "dec")]
 	pub qty_lots: u64,
+	/// The amend's own nonce, for replay protection.
 	#[serde(with = "dec")]
 	pub nonce: u64,
 	/// Unix milliseconds.
@@ -75,12 +81,16 @@ signed_body!(
 #[derive(Clone, Copy, Debug, PartialEq, Eq, Serialize, Deserialize)]
 #[serde(rename_all = "camelCase")]
 pub struct PostAmendResponse {
+	/// Id of the amended order.
 	#[serde(with = "dec")]
 	pub order_id: u64,
+	/// The order's price after the amend, in ticks.
 	#[serde(with = "dec")]
 	pub price_ticks: u64,
+	/// Remaining quantity as amended, in lots, before any fill the amend caused.
 	#[serde(with = "dec")]
 	pub qty_lots: u64,
+	/// Whether the order kept its place in the queue.
 	pub kept_priority: bool,
 }
 

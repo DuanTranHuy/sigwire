@@ -20,12 +20,19 @@ pub const MAX_BATCH_ACTIONS: usize = 20;
 #[derive(Clone, Copy, Debug, PartialEq, Eq, Serialize, Deserialize)]
 #[serde(try_from = "RawAction", into = "RawAction")]
 pub enum BatchAction {
+	/// `order`: place an order.
 	Order(PostOrderBody),
+	/// `stop`: place a stop order.
 	Stop(PostStopBody),
+	/// `cancel`: cancel one order by nonce.
 	Cancel(PostCancelBody),
+	/// `cancelAll`: cancel in one market or in all.
 	CancelAll(PostCancelAllBody),
+	/// `amend`: change a resting order's price and quantity.
 	Amend(PostAmendBody),
+	/// `approveAgent`: grant an agent key; wallet signature only.
 	ApproveAgent(PostApproveAgentBody),
+	/// `revokeAgent`: remove an agent's grant.
 	RevokeAgent(PostRevokeAgentBody),
 }
 
@@ -156,6 +163,7 @@ impl From<BatchAction> for RawAction {
 /// action by itself (a malformed action fails alone), and enforces the count there.
 #[derive(Clone, Debug, PartialEq, Eq, Serialize, Deserialize)]
 pub struct PostBatchBody {
+	/// The signed actions, in the order their results come back.
 	pub actions: Vec<BatchAction>,
 }
 
@@ -178,13 +186,19 @@ pub enum ActionResponse {
 #[derive(Clone, Debug, PartialEq, Eq, Serialize, Deserialize)]
 #[serde(untagged)]
 pub enum BatchResult {
+	/// The action was accepted.
 	Ok {
+		/// Always `true`.
 		ok: True,
+		/// The answer of the action's single route.
 		#[serde(flatten)]
 		response: ActionResponse,
 	},
+	/// The action was refused.
 	Err {
+		/// Always `false`.
 		ok: False,
+		/// Why it was refused.
 		error: ErrorBody,
 	},
 }
@@ -204,6 +218,7 @@ impl From<ErrorBody> for BatchResult {
 /// The answer to a batch: one result per action, in action order.
 #[derive(Clone, Debug, PartialEq, Eq, Serialize, Deserialize)]
 pub struct PostBatchResponse {
+	/// One result per action, in action order.
 	pub results: Vec<BatchResult>,
 }
 

@@ -40,13 +40,20 @@ mod typed {
 	}
 }
 
+/// EIP-712 type string of `Order`.
 pub const ORDER_TYPE: &str = "Order(address account,uint32 market,uint8 side,uint8 orderType,uint8 tif,uint64 priceTicks,uint64 qtyLots,uint64 nonce,uint64 expiry)";
+/// EIP-712 type string of `Cancel`.
 pub const CANCEL_TYPE: &str = "Cancel(address account,uint32 market,uint64 nonce)";
+/// EIP-712 type string of `CancelAll`.
 pub const CANCEL_ALL_TYPE: &str = "CancelAll(address account,uint32 market,uint64 nonce)";
+/// EIP-712 type string of `ApproveAgent`.
 pub const APPROVE_AGENT_TYPE: &str =
 	"ApproveAgent(address account,uint8 keyType,bytes agentKey,uint64 expiry,uint64 nonce)";
+/// EIP-712 type string of `RevokeAgent`.
 pub const REVOKE_AGENT_TYPE: &str = "RevokeAgent(address account,bytes agentKey,uint64 nonce)";
+/// EIP-712 type string of `Amend`.
 pub const AMEND_TYPE: &str = "Amend(address account,uint32 market,uint64 orderNonce,uint64 priceTicks,uint64 qtyLots,uint64 nonce,uint64 expiry)";
+/// EIP-712 type string of `StopOrder`.
 pub const STOP_ORDER_TYPE: &str = "StopOrder(address account,uint32 market,uint8 side,uint8 orderType,uint64 triggerTicks,uint64 priceTicks,uint64 qtyLots,uint64 nonce,uint64 expiry)";
 
 /// The only `keyType`: P-256.
@@ -64,7 +71,9 @@ pub const DOMAIN_VERSION: &str = "1";
 /// `verify_order` maps them.
 #[derive(Clone, Copy, Debug, Default, PartialEq, Eq, Hash)]
 pub struct OrderMessage {
+	/// The account the order is for.
 	pub account: [u8; 20],
+	/// Market id.
 	pub market: u32,
 	/// 0 buy, 1 sell.
 	pub side: u8,
@@ -72,8 +81,11 @@ pub struct OrderMessage {
 	pub order_type: u8,
 	/// 0 GTC, 1 IOC, 2 post-only, 3 fill-or-kill.
 	pub tif: u8,
+	/// Limit price in ticks; 0 for a market order.
 	pub price_ticks: u64,
+	/// Quantity in lots.
 	pub qty_lots: u64,
+	/// Used once per account; it later names the order in a cancel or amend.
 	pub nonce: u64,
 	/// Unix milliseconds.
 	pub expiry: u64,
@@ -82,22 +94,29 @@ pub struct OrderMessage {
 /// A signed cancel's typed-data message. `nonce` names the order to cancel.
 #[derive(Clone, Copy, Debug, Default, PartialEq, Eq, Hash)]
 pub struct CancelMessage {
+	/// The account that owns the order.
 	pub account: [u8; 20],
+	/// Market id of the order.
 	pub market: u32,
+	/// Nonce the order to cancel was placed with.
 	pub nonce: u64,
 }
 
 /// A signed cancel-all's typed-data message. `market` is a market id, or `ALL_MARKETS`.
 #[derive(Clone, Copy, Debug, Default, PartialEq, Eq, Hash)]
 pub struct CancelAllMessage {
+	/// The account whose orders are cancelled.
 	pub account: [u8; 20],
+	/// Market id, or `ALL_MARKETS`.
 	pub market: u32,
+	/// The cancel-all's own nonce, for replay protection.
 	pub nonce: u64,
 }
 
 /// A signed agent approval's typed-data message. Only the account's wallet may sign it.
 #[derive(Clone, Copy, Debug, PartialEq, Eq, Hash)]
 pub struct ApproveAgentMessage {
+	/// The account granting the agent.
 	pub account: [u8; 20],
 	/// 1 is P-256; any other value is malformed.
 	pub key_type: u8,
@@ -105,6 +124,7 @@ pub struct ApproveAgentMessage {
 	pub agent_key: AgentKey,
 	/// Unix milliseconds.
 	pub expiry: u64,
+	/// Replay-protection nonce, used up like an order's.
 	pub nonce: u64,
 }
 
@@ -126,8 +146,11 @@ impl ApproveAgentMessage {
 /// A signed agent revocation's typed-data message, signed by the wallet or by that agent.
 #[derive(Clone, Copy, Debug, PartialEq, Eq, Hash)]
 pub struct RevokeAgentMessage {
+	/// The account whose grant is removed.
 	pub account: [u8; 20],
+	/// Public key of the agent to revoke: 65-byte uncompressed SEC1 P-256.
 	pub agent_key: AgentKey,
+	/// Replay-protection nonce, used up like an order's.
 	pub nonce: u64,
 }
 
@@ -148,11 +171,17 @@ impl RevokeAgentMessage {
 /// was placed with, `qty_lots` is its new remaining quantity, and `nonce` is the amend's own.
 #[derive(Clone, Copy, Debug, Default, PartialEq, Eq, Hash)]
 pub struct AmendMessage {
+	/// The account that owns the order.
 	pub account: [u8; 20],
+	/// Market id of the resting order.
 	pub market: u32,
+	/// Nonce the resting order was placed with.
 	pub order_nonce: u64,
+	/// New limit price, in ticks.
 	pub price_ticks: u64,
+	/// New remaining quantity, in lots.
 	pub qty_lots: u64,
+	/// The amend's own nonce, for replay protection.
 	pub nonce: u64,
 	/// Unix milliseconds.
 	pub expiry: u64,
@@ -179,16 +208,21 @@ impl AmendMessage {
 /// `verify_stop` maps them.
 #[derive(Clone, Copy, Debug, Default, PartialEq, Eq, Hash)]
 pub struct StopOrderMessage {
+	/// The account the stop is for.
 	pub account: [u8; 20],
+	/// Market id.
 	pub market: u32,
 	/// 0 buy, 1 sell.
 	pub side: u8,
 	/// 0 stop-limit, 1 stop-market.
 	pub order_type: u8,
+	/// Price, in ticks, at which the stop runs.
 	pub trigger_ticks: u64,
 	/// The limit price of a stop-limit; 0 for a stop-market.
 	pub price_ticks: u64,
+	/// Quantity in lots.
 	pub qty_lots: u64,
+	/// Used once per account; it names the stop.
 	pub nonce: u64,
 	/// Unix milliseconds.
 	pub expiry: u64,
@@ -217,8 +251,15 @@ impl StopOrderMessage {
 /// (`r ++ s` over `SHA-256(digest)`).
 #[derive(Clone, Copy, Debug, PartialEq, Eq, Hash)]
 pub enum Auth {
+	/// The wallet's 65-byte `r ++ s ++ v` signature.
 	Wallet([u8; 65]),
-	Agent { key: AgentKey, sig: [u8; 64] },
+	/// An agent key's signature over `SHA-256(digest)`.
+	Agent {
+		/// The agent's 65-byte uncompressed SEC1 public key.
+		key: AgentKey,
+		/// 64-byte `r ++ s` P-256 signature.
+		sig: [u8; 64],
+	},
 }
 
 /// The full EIP-712 domain of a chain's half.
@@ -249,7 +290,10 @@ pub enum SigError {
 	BadEnum,
 	/// The signature is valid but was made by another account.
 	#[error("signer does not match the account")]
-	Mismatch { recovered: [u8; 20] },
+	Mismatch {
+		/// The address the signature recovers to.
+		recovered: [u8; 20],
+	},
 	/// The agent key is not an uncompressed SEC1 point on P-256 (or is the identity).
 	#[error("malformed agent key")]
 	BadAgentKey,

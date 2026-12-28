@@ -11,34 +11,63 @@ use std::fmt;
 /// Every `code` the gateway answers with.
 #[derive(Clone, Copy, Debug, PartialEq, Eq, PartialOrd, Ord, Hash)]
 pub enum ErrorCode {
+	/// The nonce was used before or is below the account's nonce window.
 	NonceReused,
+	/// The nonce is too far ahead of the current time: over a day for a wallet, an hour for an agent.
 	NonceTooFar,
+	/// The expiry time has been reached.
 	Expired,
+	/// The exchange is draining or frozen.
 	NotActive,
+	/// No market has the given id.
 	UnknownMarket,
+	/// The market is disabled and takes no new orders or stops.
 	MarketDisabled,
+	/// No fee account is set, so fees have nowhere to go.
 	FeeAccountUnset,
+	/// Zero quantity, a limit order at price 0, a market order with a price, or a post-only market order.
 	InvalidOrder,
+	/// The order's amounts do not fit in `u128`.
 	Overflow,
+	/// The available balance does not cover what the order locks.
 	InsufficientBalance,
+	/// A post-only order would have traded on arrival.
 	WouldCross,
+	/// The limit price is outside the market's price band.
 	PriceOutOfBand,
+	/// The account already holds the market's maximum number of open orders.
 	TooManyOpenOrders,
+	/// A fill-or-kill order could not be filled completely.
 	FokNotFilled,
+	/// The account has no grant for the signing agent, or an agent tried to revoke another key.
 	UnknownAgent,
+	/// The agent's grant has expired.
 	AgentExpired,
+	/// The account already holds the maximum number of live agent grants.
 	TooManyAgents,
+	/// An approval's expiry is in the past or too far ahead.
 	InvalidAgentExpiry,
+	/// An amend names no resting order of the account in that market.
 	UnknownOrder,
+	/// The market's reference price already meets the stop's trigger.
 	StopWouldTrigger,
+	/// The order cannot be cancelled: the engine's `CancelRejected`.
 	OrderNotCancellable,
+	/// The gateway refused the signature.
 	InvalidSignature,
+	/// The gateway refused the nonce as too high.
 	NonceTooHigh,
+	/// The gateway refused the expiry as too far ahead.
 	ExpiryTooFar,
+	/// The request could not be decoded, or a value in it is not allowed.
 	MalformedRequest,
+	/// Too many requests; HTTP 429.
 	RateLimited,
+	/// A subscription limit was reached.
 	TooManySubscriptions,
+	/// The gateway is not passing orders to the engine; HTTP 503.
 	EngineUnavailable,
+	/// A server fault; the action may or may not have been taken.
 	Internal,
 }
 

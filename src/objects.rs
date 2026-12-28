@@ -34,7 +34,9 @@ where
 )]
 #[serde(rename_all = "camelCase")]
 pub enum SideName {
+	/// Buys base with quote.
 	Buy,
+	/// Sells base for quote.
 	Sell,
 }
 
@@ -62,7 +64,9 @@ impl From<Side> for SideName {
 )]
 #[serde(rename_all = "camelCase")]
 pub enum Liquidity {
+	/// The order was resting in the book.
 	Maker,
+	/// The order was the incoming one.
 	Taker,
 }
 
@@ -82,9 +86,13 @@ pub enum Liquidity {
 )]
 #[serde(rename_all = "camelCase")]
 pub enum OrderTypeName {
+	/// A limit order.
 	Limit,
+	/// A market order.
 	Market,
+	/// A stop that will become a limit order.
 	StopLimit,
+	/// A stop that will become a market order.
 	StopMarket,
 }
 
@@ -106,7 +114,7 @@ impl From<OrderKind> for OrderTypeName {
 	}
 }
 
-/// An order's `tif`: `"gtc"`, `"ioc"`, or `"postOnly"`.
+/// An order's `tif`: `"gtc"`, `"ioc"`, `"postOnly"`, or `"fok"`.
 #[derive(
 	Clone,
 	Copy,
@@ -121,9 +129,13 @@ impl From<OrderKind> for OrderTypeName {
 )]
 #[serde(rename_all = "camelCase")]
 pub enum TifName {
+	/// Good till cancelled: the unfilled rest goes on the book.
 	Gtc,
+	/// Immediate or cancel: the unfilled rest is cancelled.
 	Ioc,
+	/// Rests without taking: rejected if it would cross the book.
 	PostOnly,
+	/// Fill or kill: fills completely on arrival or is rejected.
 	Fok,
 }
 
@@ -153,8 +165,11 @@ impl From<TimeInForce> for TifName {
 )]
 #[serde(rename_all = "camelCase")]
 pub enum ModeName {
+	/// The exchange is running.
 	Active,
+	/// The exchange is draining and refuses new orders.
 	Draining,
+	/// The exchange is frozen.
 	Frozen,
 }
 
@@ -174,11 +189,17 @@ pub enum ModeName {
 )]
 #[serde(rename_all = "camelCase")]
 pub enum OrderStatus {
+	/// Open with nothing filled.
 	Open,
+	/// Open with part of the quantity filled.
 	PartiallyFilled,
+	/// Filled completely.
 	Filled,
+	/// Cancelled; `Order::reason` may say why.
 	Cancelled,
+	/// Refused; `Order::reason` may say why.
 	Rejected,
+	/// A stop waiting for its trigger.
 	Pending,
 }
 
@@ -224,7 +245,9 @@ pub enum WithdrawalStatus {
 )]
 #[serde(rename_all = "camelCase")]
 pub enum AssetKindName {
+	/// The chain's native coin.
 	Native,
+	/// A token other than the native coin, named by an asset id.
 	Asset,
 }
 
@@ -242,12 +265,16 @@ pub enum AssetKindName {
 	Deserialize
 )]
 pub enum Interval {
+	/// One minute.
 	#[serde(rename = "1m")]
 	M1,
+	/// Five minutes.
 	#[serde(rename = "5m")]
 	M5,
+	/// One hour.
 	#[serde(rename = "1h")]
 	H1,
+	/// One day.
 	#[serde(rename = "1d")]
 	D1,
 }
@@ -282,12 +309,17 @@ impl Interval {
 #[derive(Clone, Debug, PartialEq, Eq, Serialize, Deserialize)]
 #[serde(rename_all = "camelCase")]
 pub struct Asset {
+	/// Native coin or token.
 	pub kind: AssetKindName,
+	/// Id of the asset; left out for the native coin.
 	#[serde(default, with = "opt_dec", skip_serializing_if = "Option::is_none")]
 	pub asset_id: Option<u32>,
+	/// Ticker symbol.
 	pub symbol: String,
+	/// Decimal places between raw units and one whole coin.
 	#[serde(with = "dec")]
 	pub decimals: u8,
+	/// Token contract address; zero for the native coin.
 	pub token: WireAddress,
 }
 
@@ -295,43 +327,60 @@ pub struct Asset {
 #[derive(Clone, Debug, PartialEq, Eq, Serialize, Deserialize)]
 #[serde(rename_all = "camelCase")]
 pub struct AssetInfo {
+	/// The asset itself; its fields are written inline.
 	#[serde(flatten)]
 	pub asset: Asset,
+	/// Smallest balance the chain keeps, in raw units.
 	#[serde(with = "dec")]
 	pub min_balance: u128,
+	/// The custody reserve of this asset.
 	#[serde(with = "dec")]
 	pub reserve: u128,
+	/// Whether the asset is listed.
 	pub listed: bool,
 }
 
+/// A market and its trading rules, as `GET /v1/markets` lists it.
 #[derive(Clone, Debug, PartialEq, Eq, Serialize, Deserialize)]
 #[serde(rename_all = "camelCase")]
 pub struct Market {
+	/// Market id.
 	#[serde(with = "dec")]
 	pub id: u32,
+	/// The asset that is bought and sold.
 	pub base: Asset,
+	/// The asset prices are paid in.
 	pub quote: Asset,
+	/// Raw quote units one lot costs per price tick.
 	#[serde(with = "dec")]
 	pub tick_size: u128,
+	/// Raw base units in one lot.
 	#[serde(with = "dec")]
 	pub lot_size: u128,
+	/// Fee of the resting side, in basis points of what it receives.
 	#[serde(with = "dec")]
 	pub maker_fee_bps: u16,
+	/// Fee of the incoming side, in basis points of what it receives.
 	#[serde(with = "dec")]
 	pub taker_fee_bps: u16,
+	/// Whether the market takes new orders.
 	pub enabled: bool,
+	/// Price set when the market was listed, in ticks.
 	#[serde(with = "dec")]
 	pub initial_price_ticks: u64,
 	/// The price band around the reference price, in basis points; 0 disables that side.
 	#[serde(with = "dec")]
 	pub band_up_bps: u16,
+	/// How far below the reference price a sell may go, in basis points; 0 disables the check.
 	#[serde(with = "dec")]
 	pub band_down_bps: u16,
 	/// Resting orders allowed per account in this market.
 	#[serde(with = "dec")]
 	pub max_open_orders: u32,
+	/// Last price in ticks; left out when there is none.
 	#[serde(default, with = "opt_dec", skip_serializing_if = "Option::is_none")]
 	pub last_price_ticks: Option<u64>,
+	/// Price change over 24 hours in basis points; left out when there is none.
 	#[serde(
 		rename = "change24hBps",
 		default,
@@ -341,27 +390,38 @@ pub struct Market {
 	pub change24h_bps: Option<i32>,
 }
 
+/// One order of an account.
 #[derive(Clone, Debug, PartialEq, Eq, Serialize, Deserialize)]
 #[serde(rename_all = "camelCase")]
 pub struct Order {
+	/// Order id.
 	#[serde(with = "dec")]
 	pub order_id: u64,
+	/// Nonce the order was signed with.
 	#[serde(with = "dec")]
 	pub nonce: u64,
+	/// Market id.
 	#[serde(with = "dec")]
 	pub market: u32,
+	/// Buy or sell.
 	pub side: SideName,
+	/// Limit, market, or a stop that has not run.
 	pub order_type: OrderTypeName,
+	/// Time in force.
 	pub tif: TifName,
 	/// A stop's trigger price; absent for any other order, and once the stop has run.
 	#[serde(with = "opt_dec", default, skip_serializing_if = "Option::is_none")]
 	pub trigger_ticks: Option<u64>,
+	/// Limit price in ticks; 0 for a market order.
 	#[serde(with = "dec")]
 	pub price_ticks: u64,
+	/// Quantity in lots.
 	#[serde(with = "dec")]
 	pub qty_lots: u64,
+	/// Quantity filled so far, in lots.
 	#[serde(with = "dec")]
 	pub filled_lots: u64,
+	/// Where the order is in its life.
 	pub status: OrderStatus,
 	/// A `CancelReason` in camelCase, `epochReset`, or a reject code.
 	#[serde(
@@ -379,18 +439,26 @@ pub struct Order {
 #[derive(Clone, Debug, PartialEq, Eq, Serialize, Deserialize)]
 #[serde(rename_all = "camelCase")]
 pub struct Fill {
+	/// Id of the filled order.
 	#[serde(with = "dec")]
 	pub order_id: u64,
+	/// Nonce of the filled order.
 	#[serde(with = "dec")]
 	pub nonce: u64,
+	/// Market id.
 	#[serde(with = "dec")]
 	pub market: u32,
+	/// Side of the filled order.
 	pub side: SideName,
+	/// Whether the order was maker or taker.
 	pub liquidity: Liquidity,
+	/// Trade price in ticks.
 	#[serde(with = "dec")]
 	pub price_ticks: u64,
+	/// Filled quantity in lots.
 	#[serde(with = "dec")]
 	pub qty_lots: u64,
+	/// Fee in raw units of the asset received.
 	#[serde(with = "dec")]
 	pub fee: u128,
 	/// Unix seconds.
@@ -398,15 +466,20 @@ pub struct Fill {
 	pub time: u64,
 }
 
+/// One public trade of a market.
 #[derive(Clone, Debug, PartialEq, Eq, Serialize, Deserialize)]
 #[serde(rename_all = "camelCase")]
 pub struct Trade {
+	/// Trade id.
 	#[serde(with = "dec")]
 	pub id: u64,
+	/// Trade price in ticks.
 	#[serde(with = "dec")]
 	pub price_ticks: u64,
+	/// Traded quantity in lots.
 	#[serde(with = "dec")]
 	pub qty_lots: u64,
+	/// Side of the incoming order.
 	pub taker_side: SideName,
 	/// Unix seconds.
 	#[serde(with = "dec")]
@@ -416,16 +489,22 @@ pub struct Trade {
 /// `t` is the bucket start in Unix seconds, `o` to `c` are ticks, and `v` is lots.
 #[derive(Clone, Copy, Debug, PartialEq, Eq, Serialize, Deserialize)]
 pub struct Candle {
+	/// Bucket start, Unix seconds.
 	#[serde(with = "dec")]
 	pub t: u64,
+	/// Open price in ticks.
 	#[serde(with = "dec")]
 	pub o: u64,
+	/// High price in ticks.
 	#[serde(with = "dec")]
 	pub h: u64,
+	/// Low price in ticks.
 	#[serde(with = "dec")]
 	pub l: u64,
+	/// Close price in ticks.
 	#[serde(with = "dec")]
 	pub c: u64,
+	/// Volume in lots.
 	#[serde(with = "dec")]
 	pub v: u128,
 }
@@ -434,29 +513,40 @@ pub struct Candle {
 #[derive(Clone, Debug, PartialEq, Eq, Serialize, Deserialize)]
 #[serde(rename_all = "camelCase")]
 pub struct Balance {
+	/// The asset held.
 	pub asset: Asset,
+	/// Free amount, in raw units.
 	#[serde(with = "dec")]
 	pub available: u128,
+	/// Amount locked, in raw units.
 	#[serde(with = "dec")]
 	pub locked: u128,
 }
 
+/// One withdraw request of an account.
 #[derive(Clone, Debug, PartialEq, Eq, Serialize, Deserialize)]
 #[serde(rename_all = "camelCase")]
 pub struct Withdrawal {
+	/// Withdraw request id, assigned on chain.
 	#[serde(with = "dec")]
 	pub id: u64,
+	/// The asset withdrawn.
 	pub asset: Asset,
+	/// Requested amount, in raw units.
 	#[serde(with = "dec")]
 	pub amount: u128,
+	/// Amount paid, in raw units; left out when none is reported.
 	#[serde(default, with = "opt_dec", skip_serializing_if = "Option::is_none")]
 	pub paid: Option<u128>,
+	/// Where the request stands.
 	pub status: WithdrawalStatus,
 	/// Unix seconds.
 	#[serde(with = "dec")]
 	pub requested_at: u64,
+	/// Block of the request.
 	#[serde(with = "dec")]
 	pub requested_at_block: u32,
+	/// Settlement epoch of the request.
 	#[serde(with = "dec")]
 	pub epoch: u32,
 	/// `requestedAtBlock + withdrawTimeout`.
@@ -487,44 +577,57 @@ impl DeadlineUnit {
 #[derive(Clone, Debug, PartialEq, Eq, Serialize, Deserialize)]
 #[serde(rename_all = "camelCase")]
 pub struct Status {
+	/// Whether the exchange is active, draining, or frozen.
 	pub mode: ModeName,
+	/// Draining deadline, in the unit `deadline_unit` gives; left out when there is none.
 	#[serde(default, with = "opt_dec", skip_serializing_if = "Option::is_none")]
 	pub draining_until: Option<u32>,
+	/// Settlement epoch; an unfreeze starts the next one.
 	#[serde(with = "dec")]
 	pub epoch: u32,
+	/// The operator account; left out when none is set.
 	#[serde(
 		default,
 		deserialize_with = "present",
 		skip_serializing_if = "Option::is_none"
 	)]
 	pub operator: Option<WireAddress>,
+	/// The treasury account; left out when none is set.
 	#[serde(
 		default,
 		deserialize_with = "present",
 		skip_serializing_if = "Option::is_none"
 	)]
 	pub treasury: Option<WireAddress>,
+	/// The account fees are paid to; left out when none is set.
 	#[serde(
 		default,
 		deserialize_with = "present",
 		skip_serializing_if = "Option::is_none"
 	)]
 	pub fee_account: Option<WireAddress>,
+	/// Id of the last settlement batch.
 	#[serde(with = "dec")]
 	pub last_batch_id: u64,
+	/// Block of the last settlement batch.
 	#[serde(with = "dec")]
 	pub last_batch_block: u32,
+	/// Number of live withdraw requests.
 	#[serde(with = "dec")]
 	pub live_withdrawals: u32,
+	/// How long the chain lets a withdraw request wait, in the unit `deadline_unit` gives.
 	#[serde(with = "dec")]
 	pub withdraw_timeout: u32,
+	/// Unit of the deadlines; left out when they count blocks.
 	#[serde(
 		default,
 		deserialize_with = "present",
 		skip_serializing_if = "Option::is_none"
 	)]
 	pub deadline_unit: Option<DeadlineUnit>,
+	/// Whether the engine is healthy.
 	pub engine_healthy: bool,
+	/// The server's clock, Unix milliseconds.
 	#[serde(with = "dec")]
 	pub server_time_ms: u64,
 }
@@ -533,10 +636,14 @@ pub struct Status {
 #[derive(Clone, Debug, PartialEq, Eq, Serialize, Deserialize)]
 #[serde(rename_all = "camelCase")]
 pub struct Domain {
+	/// Domain name.
 	pub name: String,
+	/// Domain version.
 	pub version: String,
+	/// EVM chain id.
 	#[serde(with = "dec")]
 	pub chain_id: u64,
+	/// The account that holds custody.
 	pub verifying_contract: WireAddress,
 }
 

@@ -8,8 +8,10 @@ use std::fmt;
 /// Why a wire string is not a valid integer of the requested width.
 #[derive(Clone, Copy, Debug, PartialEq, Eq, thiserror::Error)]
 pub enum DecIntError {
+	/// The string is not a canonical decimal integer.
 	#[error("not a canonical decimal integer string")]
 	Pattern,
+	/// The integer does not fit the requested width.
 	#[error("integer out of range")]
 	Range,
 }
@@ -18,7 +20,9 @@ pub enum DecIntError {
 pub trait DecInt: Copy {
 	/// The Rust name of the width, for error messages.
 	const NAME: &'static str;
+	/// The wire string: decimal digits, with a leading `-` if negative.
 	fn to_dec(self) -> String;
+	/// Parses a canonical wire string; fails with `Pattern` or `Range`.
 	fn from_dec(s: &str) -> Result<Self, DecIntError>;
 }
 
@@ -88,10 +92,12 @@ pub mod dec {
 	use super::{DecInt, DecVisitor};
 	use serde::{Deserializer, Serializer};
 
+	/// Writes the integer as a decimal string.
 	pub fn serialize<T: DecInt, S: Serializer>(value: &T, s: S) -> Result<S::Ok, S::Error> {
 		s.serialize_str(&value.to_dec())
 	}
 
+	/// Reads a canonical decimal string; a JSON number does not decode.
 	pub fn deserialize<'de, T: DecInt, D: Deserializer<'de>>(d: D) -> Result<T, D::Error> {
 		d.deserialize_str(DecVisitor(std::marker::PhantomData))
 	}
@@ -104,6 +110,7 @@ pub mod opt_dec {
 	use super::{DecInt, DecVisitor};
 	use serde::{Deserializer, Serializer};
 
+	/// Writes `Some` as a decimal string and `None` as a unit (`null` in JSON).
 	pub fn serialize<T: DecInt, S: Serializer>(value: &Option<T>, s: S) -> Result<S::Ok, S::Error> {
 		match value {
 			Some(v) => s.serialize_str(&v.to_dec()),
@@ -111,6 +118,7 @@ pub mod opt_dec {
 		}
 	}
 
+	/// Reads a present field as `Some`; `null` does not decode.
 	pub fn deserialize<'de, T: DecInt, D: Deserializer<'de>>(d: D) -> Result<Option<T>, D::Error> {
 		d.deserialize_str(DecVisitor(std::marker::PhantomData))
 			.map(Some)

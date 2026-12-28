@@ -25,6 +25,7 @@ impl RequestId {
 		in_bounds.then_some(RequestId(id))
 	}
 
+	/// The id as text.
 	pub fn as_str(&self) -> &str {
 		&self.0
 	}
@@ -52,7 +53,9 @@ pub enum RequestResult {
 #[derive(Clone, Debug, PartialEq, Eq, Serialize, Deserialize)]
 #[serde(rename_all = "camelCase")]
 pub enum RequestOutcome {
+	/// The request was answered.
 	Result(RequestResult),
+	/// The request was refused as a whole.
 	Error(ErrorBody),
 }
 
@@ -60,6 +63,7 @@ pub enum RequestOutcome {
 #[derive(Clone, Copy, Debug, Default, PartialEq, Eq, Serialize, Deserialize)]
 #[serde(rename_all = "camelCase")]
 pub enum ResultOp {
+	/// Written `"result"`.
 	#[default]
 	Result,
 }
@@ -68,13 +72,17 @@ pub enum ResultOp {
 /// `{ op: "result", id, error }`.
 #[derive(Clone, Debug, PartialEq, Eq, Serialize, Deserialize)]
 pub struct ResultMessage {
+	/// Always `"result"`.
 	pub op: ResultOp,
+	/// Id of the request this answers.
 	pub id: RequestId,
+	/// The `result` or `error` field.
 	#[serde(flatten)]
 	pub outcome: RequestOutcome,
 }
 
 impl ResultMessage {
+	/// Builds the answer to request `id` from its outcome.
 	pub fn new(id: RequestId, outcome: Result<RequestResult, ErrorBody>) -> ResultMessage {
 		ResultMessage {
 			op: ResultOp::Result,

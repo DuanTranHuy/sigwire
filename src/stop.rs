@@ -13,19 +13,27 @@ use serde::{Deserialize, Serialize};
 #[derive(Clone, Copy, Debug, PartialEq, Eq, Serialize, Deserialize)]
 #[serde(rename_all = "camelCase")]
 pub struct StopOrderMessageWire {
+	/// The account the stop is for.
 	pub account: WireAddress,
+	/// Market id.
 	#[serde(with = "dec")]
 	pub market: u32,
+	/// 0 buy, 1 sell.
 	#[serde(with = "dec")]
 	pub side: u8,
+	/// 0 stop-limit, 1 stop-market.
 	#[serde(with = "dec")]
 	pub order_type: u8,
+	/// Price, in ticks, at which the stop runs.
 	#[serde(with = "dec")]
 	pub trigger_ticks: u64,
+	/// Limit price in ticks; 0 for a stop-market.
 	#[serde(with = "dec")]
 	pub price_ticks: u64,
+	/// Quantity in lots.
 	#[serde(with = "dec")]
 	pub qty_lots: u64,
+	/// Used once per account; it names the stop.
 	#[serde(with = "dec")]
 	pub nonce: u64,
 	/// Unix milliseconds.

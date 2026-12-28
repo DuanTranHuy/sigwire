@@ -31,9 +31,12 @@ pub struct BookLevel(
 /// `GET /v1/markets/{id}/book`: levels best first. `seq` is the `book` key's counter.
 #[derive(Clone, Debug, PartialEq, Eq, Serialize, Deserialize)]
 pub struct BookResponse {
+	/// The `book` key's counter at this view.
 	#[serde(with = "dec")]
 	pub seq: u64,
+	/// Buy levels, highest price first.
 	pub bids: Vec<BookLevel>,
+	/// Sell levels, lowest price first.
 	pub asks: Vec<BookLevel>,
 }
 
@@ -41,7 +44,9 @@ pub struct BookResponse {
 /// next page.
 #[derive(Clone, Debug, PartialEq, Eq, Serialize, Deserialize)]
 pub struct OrdersPage {
+	/// Closed orders, newest first.
 	pub items: Vec<Order>,
+	/// Cursor of the next page; left out when there is none.
 	#[serde(default, with = "opt_dec", skip_serializing_if = "Option::is_none")]
 	pub next: Option<u64>,
 }
@@ -49,7 +54,9 @@ pub struct OrdersPage {
 /// `GET /v1/accounts/{addr}/withdrawals`: every epoch, newest first.
 #[derive(Clone, Debug, PartialEq, Eq, Serialize, Deserialize)]
 pub struct WithdrawalsPage {
+	/// Withdraw requests, newest first.
 	pub items: Vec<Withdrawal>,
+	/// Cursor of the next page; left out when there is none.
 	#[serde(default, with = "opt_dec", skip_serializing_if = "Option::is_none")]
 	pub next: Option<u64>,
 }
@@ -58,19 +65,27 @@ pub struct WithdrawalsPage {
 #[derive(Clone, Copy, Debug, PartialEq, Eq, Serialize, Deserialize)]
 #[serde(rename_all = "camelCase")]
 pub struct OrderMessageWire {
+	/// The account the order is for.
 	pub account: WireAddress,
+	/// Market id.
 	#[serde(with = "dec")]
 	pub market: u32,
+	/// 0 buy, 1 sell.
 	#[serde(with = "dec")]
 	pub side: u8,
+	/// 0 limit, 1 market.
 	#[serde(with = "dec")]
 	pub order_type: u8,
+	/// 0 GTC, 1 IOC, 2 post-only, 3 fill-or-kill.
 	#[serde(with = "dec")]
 	pub tif: u8,
+	/// Limit price in ticks; 0 for a market order.
 	#[serde(with = "dec")]
 	pub price_ticks: u64,
+	/// Quantity in lots.
 	#[serde(with = "dec")]
 	pub qty_lots: u64,
+	/// Used once per account; it later names the order in a cancel or amend.
 	#[serde(with = "dec")]
 	pub nonce: u64,
 	/// Unix milliseconds.
@@ -119,9 +134,12 @@ impl From<OrderMessage> for OrderMessageWire {
 #[derive(Clone, Copy, Debug, PartialEq, Eq, Serialize, Deserialize)]
 #[serde(rename_all = "camelCase")]
 pub struct CancelMessageWire {
+	/// The account that owns the order.
 	pub account: WireAddress,
+	/// Market id of the order.
 	#[serde(with = "dec")]
 	pub market: u32,
+	/// Nonce the order to cancel was placed with.
 	#[serde(with = "dec")]
 	pub nonce: u64,
 }
@@ -152,9 +170,12 @@ impl From<CancelMessage> for CancelMessageWire {
 #[derive(Clone, Copy, Debug, PartialEq, Eq, Serialize, Deserialize)]
 #[serde(rename_all = "camelCase")]
 pub struct CancelAllMessageWire {
+	/// The account whose orders are cancelled.
 	pub account: WireAddress,
+	/// Market id, or 4294967295 for every market.
 	#[serde(with = "dec")]
 	pub market: u32,
+	/// The cancel-all's own nonce, for replay protection.
 	#[serde(with = "dec")]
 	pub nonce: u64,
 }
@@ -263,7 +284,9 @@ hex_newtype!(
 /// An agent signature as a signed body carries it: `{ key, signature }`.
 #[derive(Clone, Copy, Debug, PartialEq, Eq, Serialize, Deserialize)]
 pub struct AgentAuthWire {
+	/// The agent's public key.
 	pub key: AgentKeyHex,
+	/// The agent's P-256 signature over `SHA-256(digest)`.
 	pub signature: AgentSignatureHex,
 }
 
@@ -271,7 +294,9 @@ pub struct AgentAuthWire {
 /// of the two fields is present; both or neither does not decode (`MalformedRequest`).
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub enum Signed {
+	/// Signed by the account's wallet.
 	Wallet(SignatureHex),
+	/// Signed by an agent key.
 	Agent(AgentAuthWire),
 }
 
@@ -337,7 +362,9 @@ macro_rules! signed_body {
 		#[derive(Clone, Copy, Debug, PartialEq, Eq, Serialize, Deserialize)]
 		#[serde(try_from = $raw_str, into = $raw_str)]
 		pub struct $name {
+			/// The signed message.
 			pub $field: $message,
+			/// Who signed it, and the signature.
 			pub signed: Signed,
 		}
 
@@ -420,13 +447,17 @@ signed_body!(
 #[derive(Clone, Copy, Debug, PartialEq, Eq, Serialize, Deserialize)]
 #[serde(rename_all = "camelCase")]
 pub struct ApproveAgentMessageWire {
+	/// The account granting the agent.
 	pub account: WireAddress,
+	/// 1 is P-256, the only value accepted.
 	#[serde(with = "dec")]
 	pub key_type: u8,
+	/// Public key of the agent being approved.
 	pub agent_key: AgentKeyHex,
 	/// Unix milliseconds.
 	#[serde(with = "dec")]
 	pub expiry: u64,
+	/// Replay-protection nonce, used up like an order's.
 	#[serde(with = "dec")]
 	pub nonce: u64,
 }
@@ -460,8 +491,11 @@ impl From<ApproveAgentMessage> for ApproveAgentMessageWire {
 #[derive(Clone, Copy, Debug, PartialEq, Eq, Serialize, Deserialize)]
 #[serde(rename_all = "camelCase")]
 pub struct RevokeAgentMessageWire {
+	/// The account whose grant is removed.
 	pub account: WireAddress,
+	/// Public key of the agent to revoke.
 	pub agent_key: AgentKeyHex,
+	/// Replay-protection nonce, used up like an order's.
 	#[serde(with = "dec")]
 	pub nonce: u64,
 }
@@ -492,7 +526,9 @@ impl From<RevokeAgentMessage> for RevokeAgentMessageWire {
 #[derive(Clone, Copy, Debug, PartialEq, Eq, Serialize, Deserialize)]
 #[serde(rename_all = "camelCase", deny_unknown_fields)]
 pub struct PostApproveAgentBody {
+	/// The approval message.
 	pub approve_agent: ApproveAgentMessageWire,
+	/// The wallet's signature.
 	pub signature: SignatureHex,
 }
 
@@ -500,8 +536,11 @@ pub struct PostApproveAgentBody {
 #[derive(Clone, Copy, Debug, PartialEq, Eq, Serialize, Deserialize)]
 #[serde(rename_all = "camelCase")]
 pub struct AgentGrantView {
+	/// The agent's public key.
 	pub agent_key: AgentKeyHex,
+	/// `keccak256` of the key.
 	pub agent_id: AgentIdHex,
+	/// When the grant expires, Unix milliseconds.
 	#[serde(with = "dec")]
 	pub expiry: u64,
 }
@@ -510,16 +549,21 @@ pub struct AgentGrantView {
 #[derive(Clone, Copy, Debug, PartialEq, Eq, Serialize, Deserialize)]
 #[serde(rename_all = "camelCase")]
 pub struct PostApproveAgentResponse {
+	/// Public key of the approved agent.
 	pub agent_key: AgentKeyHex,
+	/// `keccak256` of the key.
 	pub agent_id: AgentIdHex,
+	/// When the grant expires, Unix milliseconds.
 	#[serde(with = "dec")]
 	pub expiry: u64,
+	/// Always `true`.
 	pub accepted: True,
 }
 
 /// `GET /v1/accounts/{addr}/agents`: the account's live grants, by agent id.
 #[derive(Clone, Debug, PartialEq, Eq, Serialize, Deserialize)]
 pub struct AgentsResponse {
+	/// The live grants.
 	pub agents: Vec<AgentGrantView>,
 }
 
@@ -547,9 +591,12 @@ impl<'de> Deserialize<'de> for True {
 #[derive(Clone, Copy, Debug, PartialEq, Eq, Serialize, Deserialize)]
 #[serde(rename_all = "camelCase")]
 pub struct PostOrderResponse {
+	/// Always `true`.
 	pub accepted: True,
+	/// Nonce of the accepted order.
 	#[serde(with = "dec")]
 	pub nonce: u64,
+	/// Id of the order, or of the order a stop runs as.
 	#[serde(with = "dec")]
 	pub order_id: u64,
 }
@@ -557,13 +604,16 @@ pub struct PostOrderResponse {
 /// The answer to an accepted cancel.
 #[derive(Clone, Copy, Debug, PartialEq, Eq, Serialize, Deserialize)]
 pub struct PostCancelResponse {
+	/// Always `true`.
 	pub accepted: True,
 }
 
 /// Every 4xx and 5xx body.
 #[derive(Clone, Debug, PartialEq, Eq, Serialize, Deserialize)]
 pub struct ErrorBody {
+	/// An error code, one of the `ErrorCode` names.
 	pub code: String,
+	/// Human-readable explanation.
 	pub message: String,
 }
 
@@ -571,10 +621,13 @@ pub struct ErrorBody {
 #[derive(Clone, Copy, Debug, PartialEq, Eq, Serialize, Deserialize)]
 #[serde(rename_all = "camelCase")]
 pub struct SegmentInfo {
+	/// Journal `seq` of the segment's first record.
 	#[serde(with = "dec")]
 	pub first_seq: u64,
+	/// Size of the segment in bytes.
 	#[serde(with = "dec")]
 	pub bytes: u64,
+	/// Whether the segment is sealed.
 	pub sealed: bool,
 }
 
