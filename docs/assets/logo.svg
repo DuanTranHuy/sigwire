@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 172" role="img" aria-label="sigwire">
+<title>sigwire</title>
+<path fill="none" stroke="#1F8A8A" stroke-width="16" d="M63 62A22 17 0 1 0 42 84A22 17 0 1 1 21 106M98 42V126M130 84a34 34 0 1 1 68 0a34 34 0 1 1 -68 0zM198 42V124A34 34 0 0 1 136 142M350 42V126M382 126V42M382 84A34 34 0 0 1 416 50M434 84H502A34 34 0 1 0 492.04 108.04"/>
+<circle cx="98" cy="20" r="10" fill="#1F8A8A"/>
+<polyline fill="none" stroke="#E0762B" stroke-width="16" stroke-linejoin="round" stroke-linecap="round" points="230,50 252,118 274,50 296,118 318,50"/>
+<circle cx="350" cy="20" r="10" fill="#1F8A8A"/>
+</svg>
