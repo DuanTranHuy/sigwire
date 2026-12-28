@@ -1,0 +1,10 @@
+{
+  "approveAgent": {
+    "account": "0x85b2f513Ff8C092a05003FF0215C07A6b87577b6",
+    "keyType": "1",
+    "agentKey": "0x049b0600e1fbc3337d8123b3e28b1885d9f062bffb0b151cecbfb1857e7929fab3c9ee17deeeb19b92305fd8fbff4d08efd1151e320180775c6952672bd0860f70",
+    "expiry": "1796604800000",
+    "nonce": "1796000000000300"
+  },
+  "signature": "0x68a55a862e0ab6181750a07f4b3fe1e7ba70ff78b435f801608a95ed4915b1c60ecff40eaed4c8e82bf2f17f6c74d1b7ec07d9a63b7c5801fddacf73d5a0b3541c"
+}

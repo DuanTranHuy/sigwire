@@ -1,0 +1,14 @@
+{
+  "order": {
+    "account": "0x044e2634De2Bf5FEA2a70441893e53d033679161",
+    "market": "0",
+    "side": "0",
+    "orderType": "0",
+    "tif": "0",
+    "priceTicks": "50",
+    "qtyLots": "10",
+    "nonce": "1796000000000123",
+    "expiry": "1796000060000"
+  },
+  "signature": "0x5a53a4c5ed269ff040a6ea2868e61b5d7d574418f84ba5f81e4cb512b475dd3d2508178c21c08c2257de98d50ca635562a2da0a04f3ed4275fb6610d4ac4ea4f1c"
+}

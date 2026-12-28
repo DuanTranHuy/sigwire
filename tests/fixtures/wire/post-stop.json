@@ -1,0 +1,14 @@
+{
+  "stop": {
+    "account": "0xB7b5F42c2f8633C67e51E4E14664db9CCfB6ce3f",
+    "market": "0",
+    "side": "0",
+    "orderType": "0",
+    "triggerTicks": "52",
+    "priceTicks": "53",
+    "qtyLots": "5",
+    "nonce": "1796000000000600",
+    "expiry": "1796000060000"
+  },
+  "signature": "0x789dfb5a241c7120e17d280196094c71f25b9fd555e7c3d80462264b72c656e648ad21930914627ba5b57298f8f389e04716fbb58109b71339f717a410b619891c"
+}

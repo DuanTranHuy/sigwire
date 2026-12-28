@@ -1,0 +1,29 @@
+{
+  "type": "snapshot",
+  "channel": "account",
+  "key": "account:0x044e2634de2bf5fea2a70441893e53d033679161",
+  "seq": "7",
+  "data": {
+    "balances": [
+      { "asset": { "kind": "asset", "assetId": "7", "symbol": "TKN", "decimals": "6", "token": "0xFFFFFfFf00000000000000000000000000000007" }, "available": "495000000", "locked": "5000000" },
+      { "asset": { "kind": "native", "symbol": "UNIT", "decimals": "18", "token": "0x0000000000000000000000000000000000000000" }, "available": "997500000000000000000", "locked": "2400000000000000000" }
+    ],
+    "openOrders": [
+      { "orderId": "313", "nonce": "1796000000000133", "market": "0", "side": "sell", "orderType": "stopLimit", "tif": "gtc", "triggerTicks": "1180", "priceTicks": "1175", "qtyLots": "4", "filledLots": "0", "status": "pending", "createdAt": "1796000013" },
+      { "orderId": "312", "nonce": "1796000000000132", "market": "0", "side": "buy", "orderType": "limit", "tif": "gtc", "priceTicks": "1200", "qtyLots": "2", "filledLots": "0", "status": "open", "createdAt": "1796000012" },
+      { "orderId": "311", "nonce": "1796000000000131", "market": "0", "side": "sell", "orderType": "limit", "tif": "postOnly", "priceTicks": "1260", "qtyLots": "10", "filledLots": "5", "status": "partiallyFilled", "createdAt": "1796000011" }
+    ],
+    "withdrawals": [
+      {
+        "id": "16",
+        "asset": { "kind": "native", "symbol": "UNIT", "decimals": "18", "token": "0x0000000000000000000000000000000000000000" },
+        "amount": "2000000000000000000",
+        "status": "pending",
+        "requestedAt": "1795999900",
+        "requestedAtBlock": "990",
+        "epoch": "1",
+        "forceWithdrawableAtBlock": "1590"
+      }
+    ]
+  }
+}

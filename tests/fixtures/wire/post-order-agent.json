@@ -1,0 +1,17 @@
+{
+  "order": {
+    "account": "0x85b2f513Ff8C092a05003FF0215C07A6b87577b6",
+    "market": "0",
+    "side": "0",
+    "orderType": "0",
+    "tif": "0",
+    "priceTicks": "50",
+    "qtyLots": "10",
+    "nonce": "1796000000000400",
+    "expiry": "1796000060000"
+  },
+  "agent": {
+    "key": "0x049b0600e1fbc3337d8123b3e28b1885d9f062bffb0b151cecbfb1857e7929fab3c9ee17deeeb19b92305fd8fbff4d08efd1151e320180775c6952672bd0860f70",
+    "signature": "0x46a2efa2f2bfb50047eb894e446594650b1042028b4afa24b7e7be91cc9e72d8d5cf545e0d0e9fffc651ac39073020912b17f62b101e90b564e1a9d2c1e0f75c"
+  }
+}

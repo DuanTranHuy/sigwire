@@ -1,0 +1,10 @@
+{
+  "type": "update",
+  "channel": "account",
+  "key": "account:0x044e2634de2bf5fea2a70441893e53d033679161",
+  "seq": "15",
+  "data": {
+    "kind": "agentRevoked",
+    "agentId": "0x02c5c78e809745e5f15ece90d77139bac654e09b25729eef0a1a0b2d56fd7177"
+  }
+}

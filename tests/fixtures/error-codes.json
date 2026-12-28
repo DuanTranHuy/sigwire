@@ -1,0 +1,37 @@
+{
+  "$comment": "Gateway error codes (web UI spec, Errors). engine: Plan 2 RejectReason names, answered by the core at or after its nonce check (all but NonceReused and NonceTooFar use the nonce up). gatewayPrecheck: engine codes the gateway also answers itself, before sequencing. status: codes answered with other than 400.",
+  "engine": [
+    "NonceReused",
+    "NonceTooFar",
+    "Expired",
+    "NotActive",
+    "UnknownMarket",
+    "MarketDisabled",
+    "FeeAccountUnset",
+    "InvalidOrder",
+    "Overflow",
+    "InsufficientBalance",
+    "WouldCross",
+    "PriceOutOfBand",
+    "TooManyOpenOrders",
+    "FokNotFilled",
+    "UnknownAgent",
+    "AgentExpired",
+    "TooManyAgents",
+    "InvalidAgentExpiry",
+    "UnknownOrder",
+    "StopWouldTrigger"
+  ],
+  "cancel": ["OrderNotCancellable"],
+  "gatewayOnly": [
+    "InvalidSignature",
+    "NonceTooHigh",
+    "ExpiryTooFar",
+    "MalformedRequest",
+    "RateLimited",
+    "TooManySubscriptions",
+    "EngineUnavailable"
+  ],
+  "gatewayPrecheck": ["UnknownMarket", "InvalidOrder", "InsufficientBalance", "UnknownAgent", "AgentExpired"],
+  "status": { "RateLimited": 429, "EngineUnavailable": 503 }
+}

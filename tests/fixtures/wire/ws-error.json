@@ -1,0 +1,1 @@
+{ "type": "error", "code": "TooManySubscriptions", "op": "subscribe", "key": "candles:1:1d" }

@@ -1,0 +1,52 @@
+{
+  "results": [
+    {
+      "ok": true,
+      "accepted": true,
+      "nonce": "1796000000000123",
+      "orderId": "301"
+    },
+    {
+      "ok": false,
+      "error": {
+        "code": "InvalidSignature",
+        "message": "the agent signature does not verify over this message and domain"
+      }
+    },
+    {
+      "ok": true,
+      "accepted": true,
+      "nonce": "1796000000000600",
+      "orderId": "302"
+    },
+    {
+      "ok": true,
+      "orderId": "301",
+      "priceTicks": "51",
+      "qtyLots": "7",
+      "keptPriority": false
+    },
+    {
+      "ok": true,
+      "accepted": true
+    },
+    {
+      "ok": true,
+      "accepted": true
+    },
+    {
+      "ok": true,
+      "accepted": true,
+      "agentKey": "0x049b0600e1fbc3337d8123b3e28b1885d9f062bffb0b151cecbfb1857e7929fab3c9ee17deeeb19b92305fd8fbff4d08efd1151e320180775c6952672bd0860f70",
+      "agentId": "0x02c5c78e809745e5f15ece90d77139bac654e09b25729eef0a1a0b2d56fd7177",
+      "expiry": "1796604800000"
+    },
+    {
+      "ok": false,
+      "error": {
+        "code": "NonceReused",
+        "message": "nonce already used; check the device clock and sign again"
+      }
+    }
+  ]
+}

@@ -1,0 +1,37 @@
+{
+  "fee": [
+    { "amount": "1", "bps": "5", "fee": "1" },
+    { "amount": "19999", "bps": "1", "fee": "2" },
+    { "amount": "0", "bps": "5", "fee": "0" },
+    { "amount": "20000", "bps": "5", "fee": "10" },
+    { "amount": "10000", "bps": "10000", "fee": "10000" },
+    { "amount": "340282366920938463463374607431768211455", "bps": "1", "fee": "34028236692093846346337460743176822" }
+  ],
+  "estimate": [
+    {
+      "name": "buy GTC crosses two levels and rests the rest",
+      "input": { "side": "buy", "tif": "gtc", "priceTicks": "52", "qtyLots": "10", "opposite": [["50", "4"], ["51", "3"], ["53", "10"]], "tickSize": "1", "lotSize": "1000", "makerFeeBps": "2", "takerFeeBps": "5" },
+      "output": { "wouldCross": false, "takerLots": "7", "makerLots": "3", "unfilledLots": "0", "spend": "509", "receive": "10000", "fee": "5", "receiveNet": "9995", "lock": "520" }
+    },
+    {
+      "name": "sell IOC fills two levels and cancels the rest",
+      "input": { "side": "sell", "tif": "ioc", "priceTicks": "50", "qtyLots": "5", "opposite": [["51", "2"], ["50", "2"], ["49", "9"]], "tickSize": "10", "lotSize": "1000", "makerFeeBps": "2", "takerFeeBps": "5" },
+      "output": { "wouldCross": false, "takerLots": "4", "makerLots": "0", "unfilledLots": "1", "spend": "4000", "receive": "2020", "fee": "2", "receiveNet": "2018", "lock": "5000" }
+    },
+    {
+      "name": "post-only buy that would cross",
+      "input": { "side": "buy", "tif": "postOnly", "priceTicks": "50", "qtyLots": "1", "opposite": [["50", "1"]], "tickSize": "1", "lotSize": "1000", "makerFeeBps": "2", "takerFeeBps": "5" },
+      "output": { "wouldCross": true, "takerLots": "0", "makerLots": "0", "unfilledLots": "0", "spend": "0", "receive": "0", "fee": "0", "receiveNet": "0", "lock": "50" }
+    },
+    {
+      "name": "buy GTC below the book rests entirely",
+      "input": { "side": "buy", "tif": "gtc", "priceTicks": "49", "qtyLots": "2", "opposite": [["50", "1"]], "tickSize": "1", "lotSize": "1000", "makerFeeBps": "2", "takerFeeBps": "5" },
+      "output": { "wouldCross": false, "takerLots": "0", "makerLots": "2", "unfilledLots": "0", "spend": "98", "receive": "2000", "fee": "1", "receiveNet": "1999", "lock": "98" }
+    },
+    {
+      "name": "sell IOC into an empty book",
+      "input": { "side": "sell", "tif": "ioc", "priceTicks": "1", "qtyLots": "3", "opposite": [], "tickSize": "1", "lotSize": "1000", "makerFeeBps": "2", "takerFeeBps": "5" },
+      "output": { "wouldCross": false, "takerLots": "0", "makerLots": "0", "unfilledLots": "3", "spend": "0", "receive": "0", "fee": "0", "receiveNet": "0", "lock": "3000" }
+    }
+  ]
+}

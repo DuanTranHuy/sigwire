@@ -1,0 +1,20 @@
+{
+  "type": "update",
+  "channel": "account",
+  "key": "account:0x044e2634de2bf5fea2a70441893e53d033679161",
+  "seq": "10",
+  "data": {
+    "kind": "fill",
+    "fill": {
+      "orderId": "311",
+      "nonce": "1796000000000131",
+      "market": "0",
+      "side": "sell",
+      "liquidity": "maker",
+      "priceTicks": "1260",
+      "qtyLots": "5",
+      "fee": "1260000000000000",
+      "time": "1796000013"
+    }
+  }
+}

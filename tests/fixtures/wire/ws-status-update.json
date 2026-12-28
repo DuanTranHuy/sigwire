@@ -1,0 +1,16 @@
+{
+  "type": "update",
+  "channel": "status",
+  "key": "status",
+  "seq": "121",
+  "data": {
+    "mode": "frozen",
+    "epoch": "1",
+    "lastBatchId": "42",
+    "lastBatchBlock": "1000",
+    "liveWithdrawals": "1",
+    "withdrawTimeout": "600",
+    "engineHealthy": false,
+    "serverTimeMs": "1796000005000"
+  }
+}

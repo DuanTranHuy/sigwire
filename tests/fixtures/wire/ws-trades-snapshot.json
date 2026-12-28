@@ -1,0 +1,12 @@
+{
+  "type": "snapshot",
+  "channel": "trades",
+  "key": "trades:0",
+  "seq": "40",
+  "data": {
+    "trades": [
+      { "id": "301", "priceTicks": "1249", "qtyLots": "3", "takerSide": "sell", "time": "1795999990" },
+      { "id": "300", "priceTicks": "1250", "qtyLots": "1", "takerSide": "buy", "time": "1795999940" }
+    ]
+  }
+}

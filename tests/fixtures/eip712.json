@@ -1,0 +1,145 @@
+{
+  "domain": {
+    "name": "Clob",
+    "version": "1",
+    "chainId": "42",
+    "verifyingContract": "0x6D6f646c70792F636c6F625f0000000000000000"
+  },
+  "vectors": [
+    {
+      "name": "limitBuyGtc",
+      "primaryType": "Order",
+      "message": { "account": "0x044e2634De2Bf5FEA2a70441893e53d033679161", "market": "0", "side": "0", "orderType": "0", "tif": "0", "priceTicks": "50", "qtyLots": "10", "nonce": "1796000000000123", "expiry": "1796000060000" },
+      "digest": "0xbc4ef792a72aea761093d470c79615a59c90baf98dc64000e1512fd6908f026b",
+      "signature": "0x5a53a4c5ed269ff040a6ea2868e61b5d7d574418f84ba5f81e4cb512b475dd3d2508178c21c08c2257de98d50ca635562a2da0a04f3ed4275fb6610d4ac4ea4f1c",
+      "recovered": "0x044e2634De2Bf5FEA2a70441893e53d033679161",
+      "expect": "valid"
+    },
+    {
+      "name": "marketTabSellIoc",
+      "primaryType": "Order",
+      "message": { "account": "0x044e2634De2Bf5FEA2a70441893e53d033679161", "market": "0", "side": "1", "orderType": "0", "tif": "1", "priceTicks": "49", "qtyLots": "3", "nonce": "1796000000000124", "expiry": "1796000060000" },
+      "digest": "0x5d567142cb27ec1c8b311395374701cf326338e416742fa85eb91781de5af6ab",
+      "signature": "0xcd9813687113e3e7f504ad3e0c522ffed203253e4379cfcd3e097cb3affc461c2fcd1d0149aa81e8c44ba4e87d436703f1685ee5b5b59c264bf7ee3a37754aff1c",
+      "recovered": "0x044e2634De2Bf5FEA2a70441893e53d033679161",
+      "expect": "valid"
+    },
+    {
+      "name": "cancelByNonce",
+      "primaryType": "Cancel",
+      "message": { "account": "0x044e2634De2Bf5FEA2a70441893e53d033679161", "market": "0", "nonce": "1796000000000123" },
+      "digest": "0xb3cf6a560a7d915e04967255bd98892f361d48b4b2fe48fc76bf3acd55d71829",
+      "signature": "0x10086986033269fa81c926870428b124b2d8f7f103becefa52a2008521fbed004ba83193189e7715babf043828fb489324ad95181a3f4e56e7842983134b3f881b",
+      "recovered": "0x044e2634De2Bf5FEA2a70441893e53d033679161",
+      "expect": "valid"
+    },
+    {
+      "name": "millisecondExpiryAndU64Max",
+      "primaryType": "Order",
+      "message": { "account": "0x03D48b16284166339cE0cdd01eFb67DdF94756b5", "market": "4294967295", "side": "0", "orderType": "0", "tif": "2", "priceTicks": "18446744073709551615", "qtyLots": "1", "nonce": "18446744073709551615", "expiry": "1796000060123" },
+      "digest": "0x9fabf4fba3adbe32f7b2839c7af0e8f6e9f193cd3bbd42aedb040d20ed228ec9",
+      "signature": "0x2748110def05a29650c6d71dd6e76b24e582c4f90736910271af2d97306fdf375937dfc6d62ad367ac08b0b78d72c06a2a47d697d3f05b460bceb8d77a7acafd1b",
+      "recovered": "0x03D48b16284166339cE0cdd01eFb67DdF94756b5",
+      "expect": "valid"
+    },
+    {
+      "name": "signerMismatch",
+      "primaryType": "Order",
+      "message": { "account": "0x03D48b16284166339cE0cdd01eFb67DdF94756b5", "market": "0", "side": "0", "orderType": "0", "tif": "0", "priceTicks": "50", "qtyLots": "10", "nonce": "1796000000000125", "expiry": "1796000060000" },
+      "digest": "0xecb9e029ec26253973a48b8072209fe2a735b214893b1052fc8a074cc81cce52",
+      "signature": "0xcc1ec3ed0701879c183d5ffcc3a6bd316aaec39767d1a095f27598a2a5962f5e11060d57295ab330a23610cdabae4dceb8550dac10b0aab42decbcd78b8c9a6b1b",
+      "recovered": "0x044e2634De2Bf5FEA2a70441893e53d033679161",
+      "expect": "InvalidSignature"
+    },
+    {
+      "name": "cancelAllOneMarket",
+      "primaryType": "CancelAll",
+      "message": { "account": "0x044e2634De2Bf5FEA2a70441893e53d033679161", "market": "0", "nonce": "1796000000000200" },
+      "digest": "0x9490472b7f03c464993c3def50459f97d85e1bd6b65b89e049a7b79edf4bfb4b",
+      "signature": "0x4c3845e84b8e2e1e5767cd1d9ca9c4c38324a3f714968734e47a7bc23d939df91ba0820ad4cf213d17efdcd8765fd1b3bfb147711ccc290a22e97037cec71d221c",
+      "recovered": "0x044e2634De2Bf5FEA2a70441893e53d033679161",
+      "expect": "valid"
+    },
+    {
+      "name": "cancelAllEveryMarket",
+      "primaryType": "CancelAll",
+      "message": { "account": "0x044e2634De2Bf5FEA2a70441893e53d033679161", "market": "4294967295", "nonce": "1796000000000201" },
+      "digest": "0x6b2ac7de4678047487c000ba48f66ae0c3a624eefa42626a6996b2baf100871a",
+      "signature": "0x6353fb223cb86b315693af988ae1ae6eeaed189c6c8d25e5cf040173f7c261164e0904373ca0e112420f556db47ec5a4cfd61f9285cacb8cf1b00c04356b59461b",
+      "recovered": "0x044e2634De2Bf5FEA2a70441893e53d033679161",
+      "expect": "valid"
+    },
+    {
+      "name": "approveAgentSevenDays",
+      "primaryType": "ApproveAgent",
+      "message": { "account": "0x85b2f513Ff8C092a05003FF0215C07A6b87577b6", "keyType": "1", "agentKey": "0x049b0600e1fbc3337d8123b3e28b1885d9f062bffb0b151cecbfb1857e7929fab3c9ee17deeeb19b92305fd8fbff4d08efd1151e320180775c6952672bd0860f70", "expiry": "1796604800000", "nonce": "1796000000000300" },
+      "digest": "0x3425fd4bfbeadff2401b4bddbdbd9c72657c708818d396fd9f34c5b1bb66f65c",
+      "signature": "0x68a55a862e0ab6181750a07f4b3fe1e7ba70ff78b435f801608a95ed4915b1c60ecff40eaed4c8e82bf2f17f6c74d1b7ec07d9a63b7c5801fddacf73d5a0b3541c",
+      "recovered": "0x85b2f513Ff8C092a05003FF0215C07A6b87577b6",
+      "expect": "valid"
+    },
+    {
+      "name": "approveAgentThirtyDays",
+      "primaryType": "ApproveAgent",
+      "message": { "account": "0x85b2f513Ff8C092a05003FF0215C07A6b87577b6", "keyType": "1", "agentKey": "0x049b0600e1fbc3337d8123b3e28b1885d9f062bffb0b151cecbfb1857e7929fab3c9ee17deeeb19b92305fd8fbff4d08efd1151e320180775c6952672bd0860f70", "expiry": "1798592000000", "nonce": "1796000000000301" },
+      "digest": "0x3e5dae988fa65b397739d88489b6d0f1e06c4da98e1993e87198810b07a710ed",
+      "signature": "0x20b8275fa7212c2bf9d382aaf8f2de6e078d2f142c0d4348ebcfc60369082f010911358bd3c10a73708501ff08434f51dd4cce701513c16747187fc0e47de5051b",
+      "recovered": "0x85b2f513Ff8C092a05003FF0215C07A6b87577b6",
+      "expect": "valid"
+    },
+    {
+      "name": "revokeAgent",
+      "primaryType": "RevokeAgent",
+      "message": { "account": "0x85b2f513Ff8C092a05003FF0215C07A6b87577b6", "agentKey": "0x049b0600e1fbc3337d8123b3e28b1885d9f062bffb0b151cecbfb1857e7929fab3c9ee17deeeb19b92305fd8fbff4d08efd1151e320180775c6952672bd0860f70", "nonce": "1796000000000302" },
+      "digest": "0x5930558c02794250fb0b60f565d170598474f84bc4b20d9239a29c26e35e7c9f",
+      "signature": "0x6bb775927b8f1a88a5bb82c51e38c43e5de02eb38116afbc70dfce841d4904ce3f299e32e6c8f75372479e88fd3b4fb8827a5b1e53b229ddb882cddb5cff1d871b",
+      "recovered": "0x85b2f513Ff8C092a05003FF0215C07A6b87577b6",
+      "expect": "valid"
+    },
+    {
+      "name": "amendPriceAndQuantity",
+      "primaryType": "Amend",
+      "message": { "account": "0x85b2f513Ff8C092a05003FF0215C07A6b87577b6", "market": "0", "orderNonce": "1796000000000400", "priceTicks": "51", "qtyLots": "7", "nonce": "1796000000000500", "expiry": "1796000060000" },
+      "digest": "0x376f5aebb25595ddaaa7200e22b09bc7405f2cd49fc3932cd70db74a9e0ebb6e",
+      "signature": "0x4a7aa259b8a1c383909b5d29959a1744c1f420de977ffaa9600dd1acf84518431dd826c04bc864b768be3b5b6fada885056289a91917efcf095a1909643eb0021b",
+      "recovered": "0x85b2f513Ff8C092a05003FF0215C07A6b87577b6",
+      "expect": "valid"
+    },
+    {
+      "name": "amendU64Max",
+      "primaryType": "Amend",
+      "message": { "account": "0x85b2f513Ff8C092a05003FF0215C07A6b87577b6", "market": "4294967295", "orderNonce": "18446744073709551615", "priceTicks": "18446744073709551615", "qtyLots": "18446744073709551615", "nonce": "18446744073709551615", "expiry": "18446744073709551615" },
+      "digest": "0x41afeeb7a0362d70d30521a01127df73dd54a729a17d9c834a1845a330d2280f",
+      "signature": "0xdb0f1d796e8eca7d3bf6980d84b271d2bc00c3c6ff8574c93865dbb5d5654544185508b3706f425490073baeef730eb421a12dade29cd170c0ae797066de39841c",
+      "recovered": "0x85b2f513Ff8C092a05003FF0215C07A6b87577b6",
+      "expect": "valid"
+    },
+    {
+      "name": "stopLimitBuy",
+      "primaryType": "StopOrder",
+      "message": { "account": "0xB7b5F42c2f8633C67e51E4E14664db9CCfB6ce3f", "market": "0", "side": "0", "orderType": "0", "triggerTicks": "52", "priceTicks": "53", "qtyLots": "5", "nonce": "1796000000000600", "expiry": "1796000060000" },
+      "digest": "0xbf40e9439859114a6ad49d474cca80cad35aa4e7f314963abf168f0cabbac665",
+      "signature": "0x789dfb5a241c7120e17d280196094c71f25b9fd555e7c3d80462264b72c656e648ad21930914627ba5b57298f8f389e04716fbb58109b71339f717a410b619891c",
+      "recovered": "0xB7b5F42c2f8633C67e51E4E14664db9CCfB6ce3f",
+      "expect": "valid"
+    },
+    {
+      "name": "stopMarketSell",
+      "primaryType": "StopOrder",
+      "message": { "account": "0xB7b5F42c2f8633C67e51E4E14664db9CCfB6ce3f", "market": "0", "side": "1", "orderType": "1", "triggerTicks": "48", "priceTicks": "0", "qtyLots": "4", "nonce": "1796000000000601", "expiry": "1796000060000" },
+      "digest": "0x6f726f9b7cc356d6280efa33e2d35b06960ec849a2fee731d62cedfa938b50ce",
+      "signature": "0x8dad8013313ed47ceb2ee4c763c4e157ba1f0245b1894b4b483f3966026a14e4521ce6fb682f9c086e6751f5797991e7b06379d7f6e4a716bc9634e50240e5471c",
+      "recovered": "0xB7b5F42c2f8633C67e51E4E14664db9CCfB6ce3f",
+      "expect": "valid"
+    },
+    {
+      "name": "stopU64Max",
+      "primaryType": "StopOrder",
+      "message": { "account": "0xB7b5F42c2f8633C67e51E4E14664db9CCfB6ce3f", "market": "4294967295", "side": "1", "orderType": "0", "triggerTicks": "18446744073709551615", "priceTicks": "18446744073709551615", "qtyLots": "18446744073709551615", "nonce": "18446744073709551615", "expiry": "18446744073709551615" },
+      "digest": "0x1e8640b9144af650cb051e809cf8bfb4d298a9d803b5bca76c57a4267cb0f60c",
+      "signature": "0xaf9fe9273693a7edd97673794e479dffe2f0a069fa6423cb4aa4c998ffa4304455702f75caf9095c91bd71621e354c8814e358d2def8c47c269a2ddcc6f5549f1b",
+      "recovered": "0xB7b5F42c2f8633C67e51E4E14664db9CCfB6ce3f",
+      "expect": "valid"
+    }
+  ]
+}

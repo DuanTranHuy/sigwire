@@ -1,0 +1,114 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "items": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "orderId": {
+            "type": "string",
+            "maxLength": 20,
+            "pattern": "^(0|[1-9][0-9]*)$"
+          },
+          "nonce": {
+            "type": "string",
+            "maxLength": 20,
+            "pattern": "^(0|[1-9][0-9]*)$"
+          },
+          "market": {
+            "type": "string",
+            "maxLength": 10,
+            "pattern": "^(0|[1-9][0-9]*)$"
+          },
+          "side": {
+            "type": "string",
+            "enum": [
+              "buy",
+              "sell"
+            ]
+          },
+          "orderType": {
+            "type": "string",
+            "enum": [
+              "limit",
+              "market",
+              "stopLimit",
+              "stopMarket"
+            ]
+          },
+          "tif": {
+            "type": "string",
+            "enum": [
+              "gtc",
+              "ioc",
+              "postOnly",
+              "fok"
+            ]
+          },
+          "triggerTicks": {
+            "type": "string",
+            "maxLength": 20,
+            "pattern": "^(0|[1-9][0-9]*)$"
+          },
+          "priceTicks": {
+            "type": "string",
+            "maxLength": 20,
+            "pattern": "^(0|[1-9][0-9]*)$"
+          },
+          "qtyLots": {
+            "type": "string",
+            "maxLength": 20,
+            "pattern": "^(0|[1-9][0-9]*)$"
+          },
+          "filledLots": {
+            "type": "string",
+            "maxLength": 20,
+            "pattern": "^(0|[1-9][0-9]*)$"
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "open",
+              "partiallyFilled",
+              "filled",
+              "cancelled",
+              "rejected",
+              "pending"
+            ]
+          },
+          "reason": {
+            "type": "string",
+            "maxLength": 64
+          },
+          "createdAt": {
+            "type": "string",
+            "maxLength": 20,
+            "pattern": "^(0|[1-9][0-9]*)$"
+          }
+        },
+        "required": [
+          "orderId",
+          "nonce",
+          "market",
+          "side",
+          "orderType",
+          "tif",
+          "priceTicks",
+          "qtyLots",
+          "filledLots",
+          "status",
+          "createdAt"
+        ]
+      }
+    },
+    "next": {
+      "type": "string",
+      "maxLength": 80
+    }
+  },
+  "required": [
+    "items"
+  ]
+}

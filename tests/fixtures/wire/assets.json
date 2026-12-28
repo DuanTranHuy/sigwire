@@ -1,0 +1,4 @@
+[
+  { "kind": "native", "symbol": "UNIT", "decimals": "18", "token": "0x0000000000000000000000000000000000000000", "minBalance": "0", "reserve": "0", "listed": true },
+  { "kind": "asset", "assetId": "9", "symbol": "NEW", "decimals": "6", "token": "0xFFFfFffF00000000000000000000000000000009", "minBalance": "1000", "reserve": "0", "listed": false }
+]

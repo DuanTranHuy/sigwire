@@ -1,0 +1,10 @@
+{
+  "type": "update",
+  "channel": "account",
+  "key": "account:0x044e2634de2bf5fea2a70441893e53d033679161",
+  "seq": "9",
+  "data": {
+    "kind": "order",
+    "order": { "orderId": "312", "nonce": "1796000000000132", "market": "0", "side": "buy", "orderType": "limit", "tif": "gtc", "priceTicks": "1200", "qtyLots": "2", "filledLots": "0", "status": "cancelled", "reason": "user", "createdAt": "1796000012" }
+  }
+}

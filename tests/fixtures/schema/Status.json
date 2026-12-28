@@ -1,0 +1,78 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "mode": {
+      "type": "string",
+      "enum": [
+        "active",
+        "draining",
+        "frozen"
+      ]
+    },
+    "drainingUntil": {
+      "type": "string",
+      "maxLength": 10,
+      "pattern": "^(0|[1-9][0-9]*)$"
+    },
+    "epoch": {
+      "type": "string",
+      "maxLength": 10,
+      "pattern": "^(0|[1-9][0-9]*)$"
+    },
+    "operator": {
+      "type": "string",
+      "pattern": "^0x[0-9a-fA-F]{40}$"
+    },
+    "treasury": {
+      "type": "string",
+      "pattern": "^0x[0-9a-fA-F]{40}$"
+    },
+    "feeAccount": {
+      "type": "string",
+      "pattern": "^0x[0-9a-fA-F]{40}$"
+    },
+    "lastBatchId": {
+      "type": "string",
+      "maxLength": 20,
+      "pattern": "^(0|[1-9][0-9]*)$"
+    },
+    "lastBatchBlock": {
+      "type": "string",
+      "maxLength": 10,
+      "pattern": "^(0|[1-9][0-9]*)$"
+    },
+    "liveWithdrawals": {
+      "type": "string",
+      "maxLength": 10,
+      "pattern": "^(0|[1-9][0-9]*)$"
+    },
+    "withdrawTimeout": {
+      "type": "string",
+      "maxLength": 10,
+      "pattern": "^(0|[1-9][0-9]*)$"
+    },
+    "deadlineUnit": {
+      "type": "string",
+      "const": "seconds"
+    },
+    "engineHealthy": {
+      "type": "boolean"
+    },
+    "serverTimeMs": {
+      "type": "string",
+      "maxLength": 20,
+      "pattern": "^(0|[1-9][0-9]*)$"
+    }
+  },
+  "required": [
+    "mode",
+    "epoch",
+    "lastBatchId",
+    "lastBatchBlock",
+    "liveWithdrawals",
+    "withdrawTimeout",
+    "engineHealthy",
+    "serverTimeMs"
+  ]
+}

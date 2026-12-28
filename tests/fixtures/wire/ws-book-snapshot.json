@@ -1,0 +1,1 @@
+{ "type": "snapshot", "channel": "book", "key": "book:0", "seq": "17", "data": { "bids": [["1249", "40"]], "asks": [["1251", "5"]] } }

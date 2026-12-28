@@ -1,0 +1,7 @@
+{
+  "type": "update",
+  "channel": "trades",
+  "key": "trades:0",
+  "seq": "41",
+  "data": { "trades": [{ "id": "302", "priceTicks": "1251", "qtyLots": "5", "takerSide": "buy", "time": "1796000001" }] }
+}

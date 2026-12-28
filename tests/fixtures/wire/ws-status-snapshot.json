@@ -1,0 +1,19 @@
+{
+  "type": "snapshot",
+  "channel": "status",
+  "key": "status",
+  "seq": "120",
+  "data": {
+    "mode": "active",
+    "epoch": "1",
+    "operator": "0x8f90e9f81B8940a5576777Ed66f693B477a875D5",
+    "treasury": "0x85b2f513Ff8C092a05003FF0215C07A6b87577b6",
+    "feeAccount": "0x000000000000000000000000000000000000FEE1",
+    "lastBatchId": "42",
+    "lastBatchBlock": "1000",
+    "liveWithdrawals": "0",
+    "withdrawTimeout": "600",
+    "engineHealthy": true,
+    "serverTimeMs": "1796000000000"
+  }
+}

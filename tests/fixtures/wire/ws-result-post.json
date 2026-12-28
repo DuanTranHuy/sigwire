@@ -1,0 +1,9 @@
+{
+  "op": "result",
+  "id": "r-1",
+  "result": {
+    "accepted": true,
+    "nonce": "1796000000000123",
+    "orderId": "301"
+  }
+}

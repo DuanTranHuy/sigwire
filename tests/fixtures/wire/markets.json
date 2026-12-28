@@ -1,0 +1,18 @@
+[
+  {
+    "id": "0",
+    "base": { "kind": "asset", "assetId": "7", "symbol": "TKN", "decimals": "6", "token": "0xFFFFFfFf00000000000000000000000000000007" },
+    "quote": { "kind": "native", "symbol": "UNIT", "decimals": "18", "token": "0x0000000000000000000000000000000000000000" },
+    "tickSize": "100000000000000",
+    "lotSize": "10000",
+    "makerFeeBps": "2",
+    "takerFeeBps": "5",
+    "enabled": true,
+    "initialPriceTicks": "1250",
+    "bandUpBps": "1000",
+    "bandDownBps": "1000",
+    "maxOpenOrders": "200",
+    "lastPriceTicks": "1251",
+    "change24hBps": "-35"
+  }
+]

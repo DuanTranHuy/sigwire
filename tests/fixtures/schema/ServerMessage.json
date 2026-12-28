@@ -1,0 +1,1617 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "anyOf": [
+    {
+      "anyOf": [
+        {
+          "type": "object",
+          "properties": {
+            "type": {
+              "type": "string",
+              "enum": [
+                "snapshot",
+                "update"
+              ]
+            },
+            "channel": {
+              "type": "string",
+              "const": "book"
+            },
+            "key": {
+              "type": "string",
+              "maxLength": 80
+            },
+            "seq": {
+              "type": "string",
+              "maxLength": 20,
+              "pattern": "^(0|[1-9][0-9]*)$"
+            },
+            "data": {
+              "type": "object",
+              "properties": {
+                "bids": {
+                  "type": "array",
+                  "items": {
+                    "type": "array",
+                    "prefixItems": [
+                      {
+                        "type": "string",
+                        "maxLength": 20,
+                        "pattern": "^(0|[1-9][0-9]*)$"
+                      },
+                      {
+                        "type": "string",
+                        "maxLength": 20,
+                        "pattern": "^(0|[1-9][0-9]*)$"
+                      }
+                    ],
+                    "items": false,
+                    "minItems": 2,
+                    "maxItems": 2
+                  }
+                },
+                "asks": {
+                  "type": "array",
+                  "items": {
+                    "type": "array",
+                    "prefixItems": [
+                      {
+                        "type": "string",
+                        "maxLength": 20,
+                        "pattern": "^(0|[1-9][0-9]*)$"
+                      },
+                      {
+                        "type": "string",
+                        "maxLength": 20,
+                        "pattern": "^(0|[1-9][0-9]*)$"
+                      }
+                    ],
+                    "items": false,
+                    "minItems": 2,
+                    "maxItems": 2
+                  }
+                }
+              },
+              "required": [
+                "bids",
+                "asks"
+              ]
+            }
+          },
+          "required": [
+            "type",
+            "channel",
+            "key",
+            "seq",
+            "data"
+          ]
+        },
+        {
+          "type": "object",
+          "properties": {
+            "type": {
+              "type": "string",
+              "enum": [
+                "snapshot",
+                "update"
+              ]
+            },
+            "channel": {
+              "type": "string",
+              "const": "trades"
+            },
+            "key": {
+              "type": "string",
+              "maxLength": 80
+            },
+            "seq": {
+              "type": "string",
+              "maxLength": 20,
+              "pattern": "^(0|[1-9][0-9]*)$"
+            },
+            "data": {
+              "type": "object",
+              "properties": {
+                "trades": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "id": {
+                        "type": "string",
+                        "maxLength": 20,
+                        "pattern": "^(0|[1-9][0-9]*)$"
+                      },
+                      "priceTicks": {
+                        "type": "string",
+                        "maxLength": 20,
+                        "pattern": "^(0|[1-9][0-9]*)$"
+                      },
+                      "qtyLots": {
+                        "type": "string",
+                        "maxLength": 20,
+                        "pattern": "^(0|[1-9][0-9]*)$"
+                      },
+                      "takerSide": {
+                        "type": "string",
+                        "enum": [
+                          "buy",
+                          "sell"
+                        ]
+                      },
+                      "time": {
+                        "type": "string",
+                        "maxLength": 20,
+                        "pattern": "^(0|[1-9][0-9]*)$"
+                      }
+                    },
+                    "required": [
+                      "id",
+                      "priceTicks",
+                      "qtyLots",
+                      "takerSide",
+                      "time"
+                    ]
+                  }
+                }
+              },
+              "required": [
+                "trades"
+              ]
+            }
+          },
+          "required": [
+            "type",
+            "channel",
+            "key",
+            "seq",
+            "data"
+          ]
+        },
+        {
+          "type": "object",
+          "properties": {
+            "type": {
+              "type": "string",
+              "const": "snapshot"
+            },
+            "channel": {
+              "type": "string",
+              "const": "candles"
+            },
+            "key": {
+              "type": "string",
+              "maxLength": 80
+            },
+            "seq": {
+              "type": "string",
+              "maxLength": 20,
+              "pattern": "^(0|[1-9][0-9]*)$"
+            },
+            "data": {
+              "type": "object",
+              "properties": {
+                "candles": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "t": {
+                        "type": "string",
+                        "maxLength": 20,
+                        "pattern": "^(0|[1-9][0-9]*)$"
+                      },
+                      "o": {
+                        "type": "string",
+                        "maxLength": 20,
+                        "pattern": "^(0|[1-9][0-9]*)$"
+                      },
+                      "h": {
+                        "type": "string",
+                        "maxLength": 20,
+                        "pattern": "^(0|[1-9][0-9]*)$"
+                      },
+                      "l": {
+                        "type": "string",
+                        "maxLength": 20,
+                        "pattern": "^(0|[1-9][0-9]*)$"
+                      },
+                      "c": {
+                        "type": "string",
+                        "maxLength": 20,
+                        "pattern": "^(0|[1-9][0-9]*)$"
+                      },
+                      "v": {
+                        "type": "string",
+                        "maxLength": 39,
+                        "pattern": "^(0|[1-9][0-9]*)$"
+                      }
+                    },
+                    "required": [
+                      "t",
+                      "o",
+                      "h",
+                      "l",
+                      "c",
+                      "v"
+                    ]
+                  }
+                }
+              },
+              "required": [
+                "candles"
+              ]
+            }
+          },
+          "required": [
+            "type",
+            "channel",
+            "key",
+            "seq",
+            "data"
+          ]
+        },
+        {
+          "type": "object",
+          "properties": {
+            "type": {
+              "type": "string",
+              "const": "update"
+            },
+            "channel": {
+              "type": "string",
+              "const": "candles"
+            },
+            "key": {
+              "type": "string",
+              "maxLength": 80
+            },
+            "seq": {
+              "type": "string",
+              "maxLength": 20,
+              "pattern": "^(0|[1-9][0-9]*)$"
+            },
+            "data": {
+              "type": "object",
+              "properties": {
+                "candle": {
+                  "type": "object",
+                  "properties": {
+                    "t": {
+                      "type": "string",
+                      "maxLength": 20,
+                      "pattern": "^(0|[1-9][0-9]*)$"
+                    },
+                    "o": {
+                      "type": "string",
+                      "maxLength": 20,
+                      "pattern": "^(0|[1-9][0-9]*)$"
+                    },
+                    "h": {
+                      "type": "string",
+                      "maxLength": 20,
+                      "pattern": "^(0|[1-9][0-9]*)$"
+                    },
+                    "l": {
+                      "type": "string",
+                      "maxLength": 20,
+                      "pattern": "^(0|[1-9][0-9]*)$"
+                    },
+                    "c": {
+                      "type": "string",
+                      "maxLength": 20,
+                      "pattern": "^(0|[1-9][0-9]*)$"
+                    },
+                    "v": {
+                      "type": "string",
+                      "maxLength": 39,
+                      "pattern": "^(0|[1-9][0-9]*)$"
+                    }
+                  },
+                  "required": [
+                    "t",
+                    "o",
+                    "h",
+                    "l",
+                    "c",
+                    "v"
+                  ]
+                }
+              },
+              "required": [
+                "candle"
+              ]
+            }
+          },
+          "required": [
+            "type",
+            "channel",
+            "key",
+            "seq",
+            "data"
+          ]
+        },
+        {
+          "type": "object",
+          "properties": {
+            "type": {
+              "type": "string",
+              "const": "snapshot"
+            },
+            "channel": {
+              "type": "string",
+              "const": "account"
+            },
+            "key": {
+              "type": "string",
+              "maxLength": 80
+            },
+            "seq": {
+              "type": "string",
+              "maxLength": 20,
+              "pattern": "^(0|[1-9][0-9]*)$"
+            },
+            "data": {
+              "type": "object",
+              "properties": {
+                "balances": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "asset": {
+                        "type": "object",
+                        "properties": {
+                          "kind": {
+                            "type": "string",
+                            "enum": [
+                              "native",
+                              "asset"
+                            ]
+                          },
+                          "assetId": {
+                            "type": "string",
+                            "maxLength": 10,
+                            "pattern": "^(0|[1-9][0-9]*)$"
+                          },
+                          "symbol": {
+                            "type": "string",
+                            "maxLength": 64
+                          },
+                          "decimals": {
+                            "type": "string",
+                            "maxLength": 3,
+                            "pattern": "^(0|[1-9][0-9]*)$"
+                          },
+                          "token": {
+                            "type": "string",
+                            "pattern": "^0x[0-9a-fA-F]{40}$"
+                          }
+                        },
+                        "required": [
+                          "kind",
+                          "symbol",
+                          "decimals",
+                          "token"
+                        ]
+                      },
+                      "available": {
+                        "type": "string",
+                        "maxLength": 39,
+                        "pattern": "^(0|[1-9][0-9]*)$"
+                      },
+                      "locked": {
+                        "type": "string",
+                        "maxLength": 39,
+                        "pattern": "^(0|[1-9][0-9]*)$"
+                      }
+                    },
+                    "required": [
+                      "asset",
+                      "available",
+                      "locked"
+                    ]
+                  }
+                },
+                "openOrders": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "orderId": {
+                        "type": "string",
+                        "maxLength": 20,
+                        "pattern": "^(0|[1-9][0-9]*)$"
+                      },
+                      "nonce": {
+                        "type": "string",
+                        "maxLength": 20,
+                        "pattern": "^(0|[1-9][0-9]*)$"
+                      },
+                      "market": {
+                        "type": "string",
+                        "maxLength": 10,
+                        "pattern": "^(0|[1-9][0-9]*)$"
+                      },
+                      "side": {
+                        "type": "string",
+                        "enum": [
+                          "buy",
+                          "sell"
+                        ]
+                      },
+                      "orderType": {
+                        "type": "string",
+                        "enum": [
+                          "limit",
+                          "market",
+                          "stopLimit",
+                          "stopMarket"
+                        ]
+                      },
+                      "tif": {
+                        "type": "string",
+                        "enum": [
+                          "gtc",
+                          "ioc",
+                          "postOnly",
+                          "fok"
+                        ]
+                      },
+                      "triggerTicks": {
+                        "type": "string",
+                        "maxLength": 20,
+                        "pattern": "^(0|[1-9][0-9]*)$"
+                      },
+                      "priceTicks": {
+                        "type": "string",
+                        "maxLength": 20,
+                        "pattern": "^(0|[1-9][0-9]*)$"
+                      },
+                      "qtyLots": {
+                        "type": "string",
+                        "maxLength": 20,
+                        "pattern": "^(0|[1-9][0-9]*)$"
+                      },
+                      "filledLots": {
+                        "type": "string",
+                        "maxLength": 20,
+                        "pattern": "^(0|[1-9][0-9]*)$"
+                      },
+                      "status": {
+                        "type": "string",
+                        "enum": [
+                          "open",
+                          "partiallyFilled",
+                          "filled",
+                          "cancelled",
+                          "rejected",
+                          "pending"
+                        ]
+                      },
+                      "reason": {
+                        "type": "string",
+                        "maxLength": 64
+                      },
+                      "createdAt": {
+                        "type": "string",
+                        "maxLength": 20,
+                        "pattern": "^(0|[1-9][0-9]*)$"
+                      }
+                    },
+                    "required": [
+                      "orderId",
+                      "nonce",
+                      "market",
+                      "side",
+                      "orderType",
+                      "tif",
+                      "priceTicks",
+                      "qtyLots",
+                      "filledLots",
+                      "status",
+                      "createdAt"
+                    ]
+                  }
+                },
+                "withdrawals": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "id": {
+                        "type": "string",
+                        "maxLength": 20,
+                        "pattern": "^(0|[1-9][0-9]*)$"
+                      },
+                      "asset": {
+                        "type": "object",
+                        "properties": {
+                          "kind": {
+                            "type": "string",
+                            "enum": [
+                              "native",
+                              "asset"
+                            ]
+                          },
+                          "assetId": {
+                            "type": "string",
+                            "maxLength": 10,
+                            "pattern": "^(0|[1-9][0-9]*)$"
+                          },
+                          "symbol": {
+                            "type": "string",
+                            "maxLength": 64
+                          },
+                          "decimals": {
+                            "type": "string",
+                            "maxLength": 3,
+                            "pattern": "^(0|[1-9][0-9]*)$"
+                          },
+                          "token": {
+                            "type": "string",
+                            "pattern": "^0x[0-9a-fA-F]{40}$"
+                          }
+                        },
+                        "required": [
+                          "kind",
+                          "symbol",
+                          "decimals",
+                          "token"
+                        ]
+                      },
+                      "amount": {
+                        "type": "string",
+                        "maxLength": 39,
+                        "pattern": "^(0|[1-9][0-9]*)$"
+                      },
+                      "paid": {
+                        "type": "string",
+                        "maxLength": 39,
+                        "pattern": "^(0|[1-9][0-9]*)$"
+                      },
+                      "status": {
+                        "type": "string",
+                        "enum": [
+                          "pending",
+                          "paid",
+                          "rejected",
+                          "failed",
+                          "dead"
+                        ]
+                      },
+                      "requestedAt": {
+                        "type": "string",
+                        "maxLength": 20,
+                        "pattern": "^(0|[1-9][0-9]*)$"
+                      },
+                      "requestedAtBlock": {
+                        "type": "string",
+                        "maxLength": 10,
+                        "pattern": "^(0|[1-9][0-9]*)$"
+                      },
+                      "epoch": {
+                        "type": "string",
+                        "maxLength": 10,
+                        "pattern": "^(0|[1-9][0-9]*)$"
+                      },
+                      "forceWithdrawableAtBlock": {
+                        "type": "string",
+                        "maxLength": 10,
+                        "pattern": "^(0|[1-9][0-9]*)$"
+                      }
+                    },
+                    "required": [
+                      "id",
+                      "asset",
+                      "amount",
+                      "status",
+                      "requestedAt",
+                      "requestedAtBlock",
+                      "epoch",
+                      "forceWithdrawableAtBlock"
+                    ]
+                  }
+                }
+              },
+              "required": [
+                "balances",
+                "openOrders",
+                "withdrawals"
+              ]
+            }
+          },
+          "required": [
+            "type",
+            "channel",
+            "key",
+            "seq",
+            "data"
+          ]
+        },
+        {
+          "type": "object",
+          "properties": {
+            "type": {
+              "type": "string",
+              "const": "update"
+            },
+            "channel": {
+              "type": "string",
+              "const": "account"
+            },
+            "key": {
+              "type": "string",
+              "maxLength": 80
+            },
+            "seq": {
+              "type": "string",
+              "maxLength": 20,
+              "pattern": "^(0|[1-9][0-9]*)$"
+            },
+            "data": {
+              "oneOf": [
+                {
+                  "type": "object",
+                  "properties": {
+                    "kind": {
+                      "type": "string",
+                      "const": "order"
+                    },
+                    "order": {
+                      "type": "object",
+                      "properties": {
+                        "orderId": {
+                          "type": "string",
+                          "maxLength": 20,
+                          "pattern": "^(0|[1-9][0-9]*)$"
+                        },
+                        "nonce": {
+                          "type": "string",
+                          "maxLength": 20,
+                          "pattern": "^(0|[1-9][0-9]*)$"
+                        },
+                        "market": {
+                          "type": "string",
+                          "maxLength": 10,
+                          "pattern": "^(0|[1-9][0-9]*)$"
+                        },
+                        "side": {
+                          "type": "string",
+                          "enum": [
+                            "buy",
+                            "sell"
+                          ]
+                        },
+                        "orderType": {
+                          "type": "string",
+                          "enum": [
+                            "limit",
+                            "market",
+                            "stopLimit",
+                            "stopMarket"
+                          ]
+                        },
+                        "tif": {
+                          "type": "string",
+                          "enum": [
+                            "gtc",
+                            "ioc",
+                            "postOnly",
+                            "fok"
+                          ]
+                        },
+                        "triggerTicks": {
+                          "type": "string",
+                          "maxLength": 20,
+                          "pattern": "^(0|[1-9][0-9]*)$"
+                        },
+                        "priceTicks": {
+                          "type": "string",
+                          "maxLength": 20,
+                          "pattern": "^(0|[1-9][0-9]*)$"
+                        },
+                        "qtyLots": {
+                          "type": "string",
+                          "maxLength": 20,
+                          "pattern": "^(0|[1-9][0-9]*)$"
+                        },
+                        "filledLots": {
+                          "type": "string",
+                          "maxLength": 20,
+                          "pattern": "^(0|[1-9][0-9]*)$"
+                        },
+                        "status": {
+                          "type": "string",
+                          "enum": [
+                            "open",
+                            "partiallyFilled",
+                            "filled",
+                            "cancelled",
+                            "rejected",
+                            "pending"
+                          ]
+                        },
+                        "reason": {
+                          "type": "string",
+                          "maxLength": 64
+                        },
+                        "createdAt": {
+                          "type": "string",
+                          "maxLength": 20,
+                          "pattern": "^(0|[1-9][0-9]*)$"
+                        }
+                      },
+                      "required": [
+                        "orderId",
+                        "nonce",
+                        "market",
+                        "side",
+                        "orderType",
+                        "tif",
+                        "priceTicks",
+                        "qtyLots",
+                        "filledLots",
+                        "status",
+                        "createdAt"
+                      ]
+                    }
+                  },
+                  "required": [
+                    "kind",
+                    "order"
+                  ]
+                },
+                {
+                  "type": "object",
+                  "properties": {
+                    "kind": {
+                      "type": "string",
+                      "const": "fill"
+                    },
+                    "fill": {
+                      "type": "object",
+                      "properties": {
+                        "orderId": {
+                          "type": "string",
+                          "maxLength": 20,
+                          "pattern": "^(0|[1-9][0-9]*)$"
+                        },
+                        "nonce": {
+                          "type": "string",
+                          "maxLength": 20,
+                          "pattern": "^(0|[1-9][0-9]*)$"
+                        },
+                        "market": {
+                          "type": "string",
+                          "maxLength": 10,
+                          "pattern": "^(0|[1-9][0-9]*)$"
+                        },
+                        "side": {
+                          "type": "string",
+                          "enum": [
+                            "buy",
+                            "sell"
+                          ]
+                        },
+                        "liquidity": {
+                          "type": "string",
+                          "enum": [
+                            "maker",
+                            "taker"
+                          ]
+                        },
+                        "priceTicks": {
+                          "type": "string",
+                          "maxLength": 20,
+                          "pattern": "^(0|[1-9][0-9]*)$"
+                        },
+                        "qtyLots": {
+                          "type": "string",
+                          "maxLength": 20,
+                          "pattern": "^(0|[1-9][0-9]*)$"
+                        },
+                        "fee": {
+                          "type": "string",
+                          "maxLength": 39,
+                          "pattern": "^(0|[1-9][0-9]*)$"
+                        },
+                        "time": {
+                          "type": "string",
+                          "maxLength": 20,
+                          "pattern": "^(0|[1-9][0-9]*)$"
+                        }
+                      },
+                      "required": [
+                        "orderId",
+                        "nonce",
+                        "market",
+                        "side",
+                        "liquidity",
+                        "priceTicks",
+                        "qtyLots",
+                        "fee",
+                        "time"
+                      ]
+                    }
+                  },
+                  "required": [
+                    "kind",
+                    "fill"
+                  ]
+                },
+                {
+                  "type": "object",
+                  "properties": {
+                    "kind": {
+                      "type": "string",
+                      "const": "balance"
+                    },
+                    "balance": {
+                      "type": "object",
+                      "properties": {
+                        "asset": {
+                          "type": "object",
+                          "properties": {
+                            "kind": {
+                              "type": "string",
+                              "enum": [
+                                "native",
+                                "asset"
+                              ]
+                            },
+                            "assetId": {
+                              "type": "string",
+                              "maxLength": 10,
+                              "pattern": "^(0|[1-9][0-9]*)$"
+                            },
+                            "symbol": {
+                              "type": "string",
+                              "maxLength": 64
+                            },
+                            "decimals": {
+                              "type": "string",
+                              "maxLength": 3,
+                              "pattern": "^(0|[1-9][0-9]*)$"
+                            },
+                            "token": {
+                              "type": "string",
+                              "pattern": "^0x[0-9a-fA-F]{40}$"
+                            }
+                          },
+                          "required": [
+                            "kind",
+                            "symbol",
+                            "decimals",
+                            "token"
+                          ]
+                        },
+                        "available": {
+                          "type": "string",
+                          "maxLength": 39,
+                          "pattern": "^(0|[1-9][0-9]*)$"
+                        },
+                        "locked": {
+                          "type": "string",
+                          "maxLength": 39,
+                          "pattern": "^(0|[1-9][0-9]*)$"
+                        }
+                      },
+                      "required": [
+                        "asset",
+                        "available",
+                        "locked"
+                      ]
+                    }
+                  },
+                  "required": [
+                    "kind",
+                    "balance"
+                  ]
+                },
+                {
+                  "type": "object",
+                  "properties": {
+                    "kind": {
+                      "type": "string",
+                      "const": "withdrawal"
+                    },
+                    "withdrawal": {
+                      "type": "object",
+                      "properties": {
+                        "id": {
+                          "type": "string",
+                          "maxLength": 20,
+                          "pattern": "^(0|[1-9][0-9]*)$"
+                        },
+                        "asset": {
+                          "type": "object",
+                          "properties": {
+                            "kind": {
+                              "type": "string",
+                              "enum": [
+                                "native",
+                                "asset"
+                              ]
+                            },
+                            "assetId": {
+                              "type": "string",
+                              "maxLength": 10,
+                              "pattern": "^(0|[1-9][0-9]*)$"
+                            },
+                            "symbol": {
+                              "type": "string",
+                              "maxLength": 64
+                            },
+                            "decimals": {
+                              "type": "string",
+                              "maxLength": 3,
+                              "pattern": "^(0|[1-9][0-9]*)$"
+                            },
+                            "token": {
+                              "type": "string",
+                              "pattern": "^0x[0-9a-fA-F]{40}$"
+                            }
+                          },
+                          "required": [
+                            "kind",
+                            "symbol",
+                            "decimals",
+                            "token"
+                          ]
+                        },
+                        "amount": {
+                          "type": "string",
+                          "maxLength": 39,
+                          "pattern": "^(0|[1-9][0-9]*)$"
+                        },
+                        "paid": {
+                          "type": "string",
+                          "maxLength": 39,
+                          "pattern": "^(0|[1-9][0-9]*)$"
+                        },
+                        "status": {
+                          "type": "string",
+                          "enum": [
+                            "pending",
+                            "paid",
+                            "rejected",
+                            "failed",
+                            "dead"
+                          ]
+                        },
+                        "requestedAt": {
+                          "type": "string",
+                          "maxLength": 20,
+                          "pattern": "^(0|[1-9][0-9]*)$"
+                        },
+                        "requestedAtBlock": {
+                          "type": "string",
+                          "maxLength": 10,
+                          "pattern": "^(0|[1-9][0-9]*)$"
+                        },
+                        "epoch": {
+                          "type": "string",
+                          "maxLength": 10,
+                          "pattern": "^(0|[1-9][0-9]*)$"
+                        },
+                        "forceWithdrawableAtBlock": {
+                          "type": "string",
+                          "maxLength": 10,
+                          "pattern": "^(0|[1-9][0-9]*)$"
+                        }
+                      },
+                      "required": [
+                        "id",
+                        "asset",
+                        "amount",
+                        "status",
+                        "requestedAt",
+                        "requestedAtBlock",
+                        "epoch",
+                        "forceWithdrawableAtBlock"
+                      ]
+                    }
+                  },
+                  "required": [
+                    "kind",
+                    "withdrawal"
+                  ]
+                },
+                {
+                  "type": "object",
+                  "properties": {
+                    "kind": {
+                      "type": "string",
+                      "const": "deposit"
+                    },
+                    "asset": {
+                      "type": "object",
+                      "properties": {
+                        "kind": {
+                          "type": "string",
+                          "enum": [
+                            "native",
+                            "asset"
+                          ]
+                        },
+                        "assetId": {
+                          "type": "string",
+                          "maxLength": 10,
+                          "pattern": "^(0|[1-9][0-9]*)$"
+                        },
+                        "symbol": {
+                          "type": "string",
+                          "maxLength": 64
+                        },
+                        "decimals": {
+                          "type": "string",
+                          "maxLength": 3,
+                          "pattern": "^(0|[1-9][0-9]*)$"
+                        },
+                        "token": {
+                          "type": "string",
+                          "pattern": "^0x[0-9a-fA-F]{40}$"
+                        }
+                      },
+                      "required": [
+                        "kind",
+                        "symbol",
+                        "decimals",
+                        "token"
+                      ]
+                    },
+                    "amount": {
+                      "type": "string",
+                      "maxLength": 39,
+                      "pattern": "^(0|[1-9][0-9]*)$"
+                    },
+                    "block": {
+                      "type": "string",
+                      "maxLength": 10,
+                      "pattern": "^(0|[1-9][0-9]*)$"
+                    }
+                  },
+                  "required": [
+                    "kind",
+                    "asset",
+                    "amount",
+                    "block"
+                  ]
+                },
+                {
+                  "type": "object",
+                  "properties": {
+                    "kind": {
+                      "type": "string",
+                      "const": "agentApproved"
+                    },
+                    "agent": {
+                      "type": "object",
+                      "properties": {
+                        "agentKey": {
+                          "type": "string",
+                          "pattern": "^0x04[0-9a-fA-F]{128}$"
+                        },
+                        "agentId": {
+                          "type": "string",
+                          "pattern": "^0x[0-9a-fA-F]{64}$"
+                        },
+                        "expiry": {
+                          "type": "string",
+                          "maxLength": 20,
+                          "pattern": "^(0|[1-9][0-9]*)$"
+                        }
+                      },
+                      "required": [
+                        "agentKey",
+                        "agentId",
+                        "expiry"
+                      ]
+                    }
+                  },
+                  "required": [
+                    "kind",
+                    "agent"
+                  ]
+                },
+                {
+                  "type": "object",
+                  "properties": {
+                    "kind": {
+                      "type": "string",
+                      "const": "agentRevoked"
+                    },
+                    "agentId": {
+                      "type": "string",
+                      "pattern": "^0x[0-9a-fA-F]{64}$"
+                    }
+                  },
+                  "required": [
+                    "kind",
+                    "agentId"
+                  ]
+                }
+              ]
+            }
+          },
+          "required": [
+            "type",
+            "channel",
+            "key",
+            "seq",
+            "data"
+          ]
+        },
+        {
+          "type": "object",
+          "properties": {
+            "type": {
+              "type": "string",
+              "enum": [
+                "snapshot",
+                "update"
+              ]
+            },
+            "channel": {
+              "type": "string",
+              "const": "status"
+            },
+            "key": {
+              "type": "string",
+              "maxLength": 80
+            },
+            "seq": {
+              "type": "string",
+              "maxLength": 20,
+              "pattern": "^(0|[1-9][0-9]*)$"
+            },
+            "data": {
+              "type": "object",
+              "properties": {
+                "mode": {
+                  "type": "string",
+                  "enum": [
+                    "active",
+                    "draining",
+                    "frozen"
+                  ]
+                },
+                "drainingUntil": {
+                  "type": "string",
+                  "maxLength": 10,
+                  "pattern": "^(0|[1-9][0-9]*)$"
+                },
+                "epoch": {
+                  "type": "string",
+                  "maxLength": 10,
+                  "pattern": "^(0|[1-9][0-9]*)$"
+                },
+                "operator": {
+                  "type": "string",
+                  "pattern": "^0x[0-9a-fA-F]{40}$"
+                },
+                "treasury": {
+                  "type": "string",
+                  "pattern": "^0x[0-9a-fA-F]{40}$"
+                },
+                "feeAccount": {
+                  "type": "string",
+                  "pattern": "^0x[0-9a-fA-F]{40}$"
+                },
+                "lastBatchId": {
+                  "type": "string",
+                  "maxLength": 20,
+                  "pattern": "^(0|[1-9][0-9]*)$"
+                },
+                "lastBatchBlock": {
+                  "type": "string",
+                  "maxLength": 10,
+                  "pattern": "^(0|[1-9][0-9]*)$"
+                },
+                "liveWithdrawals": {
+                  "type": "string",
+                  "maxLength": 10,
+                  "pattern": "^(0|[1-9][0-9]*)$"
+                },
+                "withdrawTimeout": {
+                  "type": "string",
+                  "maxLength": 10,
+                  "pattern": "^(0|[1-9][0-9]*)$"
+                },
+                "deadlineUnit": {
+                  "type": "string",
+                  "const": "seconds"
+                },
+                "engineHealthy": {
+                  "type": "boolean"
+                },
+                "serverTimeMs": {
+                  "type": "string",
+                  "maxLength": 20,
+                  "pattern": "^(0|[1-9][0-9]*)$"
+                }
+              },
+              "required": [
+                "mode",
+                "epoch",
+                "lastBatchId",
+                "lastBatchBlock",
+                "liveWithdrawals",
+                "withdrawTimeout",
+                "engineHealthy",
+                "serverTimeMs"
+              ]
+            }
+          },
+          "required": [
+            "type",
+            "channel",
+            "key",
+            "seq",
+            "data"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "object",
+      "properties": {
+        "type": {
+          "type": "string",
+          "const": "error"
+        },
+        "code": {
+          "type": "string",
+          "maxLength": 64
+        },
+        "op": {
+          "type": "string",
+          "maxLength": 32
+        },
+        "key": {
+          "type": "string",
+          "maxLength": 80
+        }
+      },
+      "required": [
+        "type",
+        "code",
+        "op"
+      ]
+    },
+    {
+      "type": "object",
+      "properties": {
+        "type": {
+          "type": "string",
+          "const": "ping"
+        },
+        "serverTimeMs": {
+          "type": "string",
+          "maxLength": 20,
+          "pattern": "^(0|[1-9][0-9]*)$"
+        }
+      },
+      "required": [
+        "type",
+        "serverTimeMs"
+      ]
+    },
+    {
+      "anyOf": [
+        {
+          "type": "object",
+          "properties": {
+            "op": {
+              "type": "string",
+              "const": "result"
+            },
+            "id": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 64
+            },
+            "result": {
+              "anyOf": [
+                {
+                  "type": "object",
+                  "properties": {
+                    "results": {
+                      "maxItems": 20,
+                      "type": "array",
+                      "items": {
+                        "anyOf": [
+                          {
+                            "type": "object",
+                            "properties": {
+                              "accepted": {
+                                "type": "boolean",
+                                "const": true
+                              },
+                              "nonce": {
+                                "type": "string",
+                                "maxLength": 20,
+                                "pattern": "^(0|[1-9][0-9]*)$"
+                              },
+                              "orderId": {
+                                "type": "string",
+                                "maxLength": 20,
+                                "pattern": "^(0|[1-9][0-9]*)$"
+                              },
+                              "ok": {
+                                "type": "boolean",
+                                "const": true
+                              }
+                            },
+                            "required": [
+                              "accepted",
+                              "nonce",
+                              "orderId",
+                              "ok"
+                            ]
+                          },
+                          {
+                            "type": "object",
+                            "properties": {
+                              "agentKey": {
+                                "type": "string",
+                                "pattern": "^0x04[0-9a-fA-F]{128}$"
+                              },
+                              "agentId": {
+                                "type": "string",
+                                "pattern": "^0x[0-9a-fA-F]{64}$"
+                              },
+                              "expiry": {
+                                "type": "string",
+                                "maxLength": 20,
+                                "pattern": "^(0|[1-9][0-9]*)$"
+                              },
+                              "accepted": {
+                                "type": "boolean",
+                                "const": true
+                              },
+                              "ok": {
+                                "type": "boolean",
+                                "const": true
+                              }
+                            },
+                            "required": [
+                              "agentKey",
+                              "agentId",
+                              "expiry",
+                              "accepted",
+                              "ok"
+                            ]
+                          },
+                          {
+                            "type": "object",
+                            "properties": {
+                              "orderId": {
+                                "type": "string",
+                                "maxLength": 20,
+                                "pattern": "^(0|[1-9][0-9]*)$"
+                              },
+                              "priceTicks": {
+                                "type": "string",
+                                "maxLength": 20,
+                                "pattern": "^(0|[1-9][0-9]*)$"
+                              },
+                              "qtyLots": {
+                                "type": "string",
+                                "maxLength": 20,
+                                "pattern": "^(0|[1-9][0-9]*)$"
+                              },
+                              "keptPriority": {
+                                "type": "boolean"
+                              },
+                              "ok": {
+                                "type": "boolean",
+                                "const": true
+                              }
+                            },
+                            "required": [
+                              "orderId",
+                              "priceTicks",
+                              "qtyLots",
+                              "keptPriority",
+                              "ok"
+                            ]
+                          },
+                          {
+                            "type": "object",
+                            "properties": {
+                              "accepted": {
+                                "type": "boolean",
+                                "const": true
+                              },
+                              "ok": {
+                                "type": "boolean",
+                                "const": true
+                              }
+                            },
+                            "required": [
+                              "accepted",
+                              "ok"
+                            ]
+                          },
+                          {
+                            "type": "object",
+                            "properties": {
+                              "ok": {
+                                "type": "boolean",
+                                "const": false
+                              },
+                              "error": {
+                                "type": "object",
+                                "properties": {
+                                  "code": {
+                                    "type": "string",
+                                    "maxLength": 64
+                                  },
+                                  "message": {
+                                    "type": "string",
+                                    "maxLength": 512
+                                  }
+                                },
+                                "required": [
+                                  "code",
+                                  "message"
+                                ]
+                              }
+                            },
+                            "required": [
+                              "ok",
+                              "error"
+                            ]
+                          }
+                        ]
+                      }
+                    }
+                  },
+                  "required": [
+                    "results"
+                  ]
+                },
+                {
+                  "type": "object",
+                  "properties": {
+                    "accepted": {
+                      "type": "boolean",
+                      "const": true
+                    },
+                    "nonce": {
+                      "type": "string",
+                      "maxLength": 20,
+                      "pattern": "^(0|[1-9][0-9]*)$"
+                    },
+                    "orderId": {
+                      "type": "string",
+                      "maxLength": 20,
+                      "pattern": "^(0|[1-9][0-9]*)$"
+                    }
+                  },
+                  "required": [
+                    "accepted",
+                    "nonce",
+                    "orderId"
+                  ]
+                },
+                {
+                  "type": "object",
+                  "properties": {
+                    "agentKey": {
+                      "type": "string",
+                      "pattern": "^0x04[0-9a-fA-F]{128}$"
+                    },
+                    "agentId": {
+                      "type": "string",
+                      "pattern": "^0x[0-9a-fA-F]{64}$"
+                    },
+                    "expiry": {
+                      "type": "string",
+                      "maxLength": 20,
+                      "pattern": "^(0|[1-9][0-9]*)$"
+                    },
+                    "accepted": {
+                      "type": "boolean",
+                      "const": true
+                    }
+                  },
+                  "required": [
+                    "agentKey",
+                    "agentId",
+                    "expiry",
+                    "accepted"
+                  ]
+                },
+                {
+                  "type": "object",
+                  "properties": {
+                    "orderId": {
+                      "type": "string",
+                      "maxLength": 20,
+                      "pattern": "^(0|[1-9][0-9]*)$"
+                    },
+                    "priceTicks": {
+                      "type": "string",
+                      "maxLength": 20,
+                      "pattern": "^(0|[1-9][0-9]*)$"
+                    },
+                    "qtyLots": {
+                      "type": "string",
+                      "maxLength": 20,
+                      "pattern": "^(0|[1-9][0-9]*)$"
+                    },
+                    "keptPriority": {
+                      "type": "boolean"
+                    }
+                  },
+                  "required": [
+                    "orderId",
+                    "priceTicks",
+                    "qtyLots",
+                    "keptPriority"
+                  ]
+                },
+                {
+                  "type": "object",
+                  "properties": {
+                    "accepted": {
+                      "type": "boolean",
+                      "const": true
+                    }
+                  },
+                  "required": [
+                    "accepted"
+                  ]
+                }
+              ]
+            }
+          },
+          "required": [
+            "op",
+            "id",
+            "result"
+          ]
+        },
+        {
+          "type": "object",
+          "properties": {
+            "op": {
+              "type": "string",
+              "const": "result"
+            },
+            "id": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 64
+            },
+            "error": {
+              "type": "object",
+              "properties": {
+                "code": {
+                  "type": "string",
+                  "maxLength": 64
+                },
+                "message": {
+                  "type": "string",
+                  "maxLength": 512
+                }
+              },
+              "required": [
+                "code",
+                "message"
+              ]
+            }
+          },
+          "required": [
+            "op",
+            "id",
+            "error"
+          ]
+        }
+      ]
+    }
+  ]
+}
