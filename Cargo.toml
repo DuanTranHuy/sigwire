@@ -11,19 +11,18 @@ readme = "README.md"
 documentation = "https://docs.rs/sigwire"
 keywords = ["eip712", "exchange", "orderbook", "trading", "websocket"]
 categories = ["cryptography::cryptocurrencies", "encoding", "web-programming::websocket"]
-include = ["/src", "/tests", "/README.md", "/LICENSE", "/CHANGELOG.md"]
+include = ["/src", "/tests", "/examples", "/docs", "/README.md", "/LICENSE", "/CHANGELOG.md"]
 
 # No HTTP server or client and no async runtime belongs here: a client brings its own.
 [dependencies]
 alloy-primitives = { version = "1.7.3", default-features = false, features = ["std", "k256"] }
 alloy-sol-types = { version = "1.7.3", default-features = false, features = ["std"] }
 andvari = "0.1.1"
-# From its repository until its first release is on crates.io.
-chainport = { version = "0.1.0", git = "https://github.com/DuanTranHuy/chainport" }
+chainport = "0.1.0"
 clob-engine-core = "0.3.0"
 clob-primitives = { version = "0.1.4", features = ["std"] }
 hex = "0.4.3"
-# Agent keys: P-256 ECDSA over SHA-256 of the EIP-712 digest.
+# Trading keys: P-256 ECDSA over SHA-256 of the EIP-712 digest.
 p256 = { version = "0.13.2", default-features = false, features = ["ecdsa", "std"] }
 serde = { version = "1.0", features = ["derive"] }
 serde_json = "1.0"
@@ -34,6 +33,6 @@ thiserror = "2.0"
 [dev-dependencies]
 hex-literal = "0.4.1"
 jsonschema = { version = "0.60.2", default-features = false }
-# Wallets that sign, in the tests and in the README.
+# Wallets that sign, in the tests, the docs, and the example.
 k256 = { version = "0.13.4", default-features = false, features = ["ecdsa"] }
 scale-codec = { package = "parity-scale-codec", version = "3.7.5", features = ["derive"] }

@@ -1,0 +1,8 @@
+# Settings of `cargo deny`, which ci runs to look for known vulnerabilities.
+
+[advisories]
+ignore = [
+  # Timing leaks of secret numbers in `crypto-bigint` 0.5. This crate only checks signatures, and
+  # everything in that is public. `k256` 0.13, which `alloy-primitives` needs, has no fixed version.
+  "RUSTSEC-2026-0387",
+]
